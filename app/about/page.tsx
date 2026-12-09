@@ -34,22 +34,31 @@ const SHORT_DATE = new Intl.DateTimeFormat('en-US', {
   timeZone: 'UTC',
 });
 
-export default async function AboutPage() {
+/** Emits a mailto link wrapped in Cloudflare's email_off directive so Cloudflare skips injecting email-decode.min.js. */
+function EmailLink({ className }: { className?: string }) {
+  const cls = className ? ` class="${className}"` : '';
+  return (
+    <span
+      dangerouslySetInnerHTML={{
+        __html: `<!--email_off--><a href="mailto:${PUBLIC_EMAIL}"${cls}>${PUBLIC_EMAIL}</a><!--/email_off-->`,
+      }}
+    />
+  );
+}
+
+export default function AboutPage() {
   const db = getDb();
   const s = getSettings(db);
-  const [github, published] = await Promise.all([
-    getGithubActivity(),
-    Promise.resolve(listPublished(db, { page: 1, perPage: 5 })),
-  ]);
+  const github = getGithubActivity();
+  const published = listPublished(db, { page: 1, perPage: 5 });
 
   const socialLinks = [
-    s.social_github && { href: s.social_github, label: 'GitHub', external: true },
-    { href: s.author_url, label: 'Portfolio', external: true },
-    s.social_linkedin && { href: s.social_linkedin, label: 'LinkedIn', external: true },
-    s.social_x && { href: s.social_x, label: 'X', external: true },
-    { href: 'https://foundkeep.app/notpritamsharma', label: 'FoundKeep', external: true },
-    { href: `mailto:${PUBLIC_EMAIL}`, label: PUBLIC_EMAIL, external: false },
-  ].filter(Boolean) as { href: string; label: string; external: boolean }[];
+    s.social_github && { href: s.social_github, label: 'GitHub' },
+    { href: s.author_url, label: 'Portfolio' },
+    s.social_linkedin && { href: s.social_linkedin, label: 'LinkedIn' },
+    s.social_x && { href: s.social_x, label: 'X' },
+    { href: 'https://foundkeep.app/notpritamsharma', label: 'FoundKeep' },
+  ].filter(Boolean) as { href: string; label: string }[];
 
   const quickNav = [
     { href: '#github', label: 'GitHub & commits' },
@@ -78,6 +87,7 @@ export default async function AboutPage() {
                 alt={s.author_name}
                 width={72}
                 height={72}
+                sizes="72px"
                 className="h-[72px] w-[72px] shrink-0 rounded-full border border-line-soft object-cover"
                 priority
               />
@@ -113,22 +123,25 @@ export default async function AboutPage() {
                 <li key={link.href}>
                   <a
                     href={link.href}
-                    rel={link.external ? 'me noopener noreferrer' : undefined}
-                    target={link.external ? '_blank' : undefined}
-                    className="link-hover underline decoration-line underline-offset-4"
+                    rel="me noopener noreferrer"
+                    target="_blank"
+                    className="link-hover inline-block py-1 underline decoration-line underline-offset-4"
                   >
                     {link.label}
                   </a>
                 </li>
               ))}
+              <li>
+                <EmailLink className="link-hover inline-block py-1 underline decoration-line underline-offset-4" />
+              </li>
             </ul>
 
-            <nav aria-label="On this page" className="mt-7 flex flex-wrap gap-2">
+            <nav aria-label="On this page" className="mt-6 flex flex-wrap gap-2">
               {quickNav.map((item) => (
                 <a
                   key={item.href}
                   href={item.href}
-                  className="border border-line-soft px-3 py-1 font-mono text-[12px] text-meta transition-colors hover:border-line hover:text-ink"
+                  className="border border-line-soft px-3 py-1.5 font-mono text-[12px] text-meta transition-colors hover:border-line hover:text-ink"
                 >
                   {item.label}
                 </a>
@@ -170,9 +183,7 @@ export default async function AboutPage() {
               <div className="flex items-baseline justify-between gap-4 py-3">
                 <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-meta">Contact</dt>
                 <dd className="text-right font-mono text-[13px] text-ink">
-                  <a href={`mailto:${PUBLIC_EMAIL}`} className="link-hover">
-                    {PUBLIC_EMAIL}
-                  </a>
+                  <EmailLink className="link-hover" />
                 </dd>
               </div>
             </dl>
@@ -196,22 +207,22 @@ export default async function AboutPage() {
             href={github.href}
             target="_blank"
             rel="me noopener noreferrer"
-            className="link-hover font-mono text-[13px] text-ink underline decoration-line underline-offset-4"
+            className="link-hover inline-block py-1 font-mono text-[13px] text-ink underline decoration-line underline-offset-4"
           >
             github.com/{github.login} ↗
           </a>
         </div>
 
-        {/* Stat strip */}
+        {/* Stat strip (valid <dl> with <dt> + <dd> only) */}
         <dl className="mt-8 grid grid-cols-2 border-y border-dashed border-line lg:grid-cols-4">
           <div className="border-b border-r border-dashed border-line py-5 pr-4 lg:border-b-0">
             <dt className="eyebrow">Contributions (12 mo)</dt>
             <dd className="h-display mt-2 text-[28px] font-semibold leading-none md:text-[32px]">
               {github.stats.total.toLocaleString()}
             </dd>
-            <p className="mt-1.5 font-mono text-[12px] text-meta">
+            <dd className="mt-1.5 font-mono text-[12px] text-meta">
               {github.stats.last30Days.toLocaleString()} in last 30 days
-            </p>
+            </dd>
           </div>
 
           <div className="border-b border-dashed border-line py-5 pl-4 lg:border-b-0 lg:border-r lg:px-6">
@@ -220,9 +231,9 @@ export default async function AboutPage() {
               {github.stats.activeDays}
               <span className="text-[18px] font-normal text-meta"> / {github.stats.totalDays}</span>
             </dd>
-            <p className="mt-1.5 font-mono text-[12px] text-meta">
+            <dd className="mt-1.5 font-mono text-[12px] text-meta">
               {Math.round((github.stats.activeDays / Math.max(1, github.stats.totalDays)) * 100)}% of days active
-            </p>
+            </dd>
           </div>
 
           <div className="border-r border-dashed border-line py-5 pr-4 lg:px-6">
@@ -230,9 +241,9 @@ export default async function AboutPage() {
             <dd className="h-display mt-2 text-[28px] font-semibold leading-none md:text-[32px]">
               {github.stats.currentStreak}d
             </dd>
-            <p className="mt-1.5 font-mono text-[12px] text-meta">
+            <dd className="mt-1.5 font-mono text-[12px] text-meta">
               Longest: {github.stats.longestStreak} days
-            </p>
+            </dd>
           </div>
 
           <div className="py-5 pl-4 lg:pl-6">
@@ -241,9 +252,9 @@ export default async function AboutPage() {
               {github.publicRepos}
               <span className="text-[18px] font-normal text-meta"> repos</span>
             </dd>
-            <p className="mt-1.5 font-mono text-[12px] text-meta">
+            <dd className="mt-1.5 font-mono text-[12px] text-meta">
               {github.stars} stars · {github.followers} followers
-            </p>
+            </dd>
           </div>
         </dl>
 
@@ -251,7 +262,7 @@ export default async function AboutPage() {
         <ContributionGraph
           from={github.from}
           levels={github.levels}
-          counts={github.counts}
+          countsCsv={github.counts.join(',')}
           total={github.stats.total}
         />
 
@@ -332,7 +343,7 @@ export default async function AboutPage() {
                 <p className="mt-3 text-[14px]">
                   <Link
                     href={item.href}
-                    className="link-hover font-medium text-ink underline decoration-line underline-offset-4"
+                    className="link-hover inline-block py-1 font-medium text-ink underline decoration-line underline-offset-4"
                   >
                     {item.linkLabel} →
                   </Link>
@@ -414,14 +425,14 @@ export default async function AboutPage() {
                           href={link.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="link-hover underline decoration-line underline-offset-4"
+                          className="link-hover inline-block py-1 underline decoration-line underline-offset-4"
                         >
                           {link.label} ↗
                         </a>
                       ) : (
                         <Link
                           href={link.href}
-                          className="link-hover underline decoration-line underline-offset-4"
+                          className="link-hover inline-block py-1 underline decoration-line underline-offset-4"
                         >
                           {link.label} →
                         </Link>
@@ -445,7 +456,7 @@ export default async function AboutPage() {
             </div>
             <Link
               href="/twenty-odd-bb-plugins-later"
-              className="link-hover font-mono text-[12px] text-meta underline decoration-line underline-offset-4"
+              className="link-hover inline-block py-1 font-mono text-[12px] text-meta underline decoration-line underline-offset-4"
             >
               Notes on building 20+ BB plugins →
             </Link>
@@ -478,14 +489,14 @@ export default async function AboutPage() {
                     href={item.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="link-hover text-meta underline decoration-line underline-offset-4"
+                    className="link-hover inline-block py-1 text-meta underline decoration-line underline-offset-4"
                   >
                     GitHub ↗
                   </a>
                   {item.postHref && (
                     <Link
                       href={item.postHref}
-                      className="link-hover text-meta underline decoration-line underline-offset-4"
+                      className="link-hover inline-block py-1 text-meta underline decoration-line underline-offset-4"
                     >
                       Write-up →
                     </Link>
@@ -521,7 +532,7 @@ export default async function AboutPage() {
               </div>
               <Link
                 href="/"
-                className="link-hover font-mono text-[12px] text-meta underline decoration-line underline-offset-4"
+                className="link-hover inline-block py-1 font-mono text-[12px] text-meta underline decoration-line underline-offset-4"
               >
                 All writing ({published.total}) →
               </Link>

@@ -14,7 +14,7 @@ export function SiteHeader({ settings: s }: { settings: Settings }) {
     <header className="dashed-b sticky top-0 z-40 bg-bg" style={{ height: 'var(--header-h)' }}>
       <div className="page-wide flex h-full items-center justify-between gap-2 px-4 sm:px-6">
         <Link href="/" className="flex min-w-0 shrink-0 items-center gap-2 sm:gap-3" aria-label={`${s.site_title} home`}>
-          <Image src={s.author_avatar} alt="" width={28} height={28} className="h-6 w-6 shrink-0 rounded-full sm:h-7 sm:w-7" priority />
+          <Image src={s.author_avatar} alt="" width={28} height={28} sizes="28px" className="h-6 w-6 shrink-0 rounded-full sm:h-7 sm:w-7" priority />
           <span className="h-display whitespace-nowrap text-[15px] font-medium sm:text-[18px]">{s.site_title}</span>
         </Link>
         <nav aria-label="Primary" className="flex shrink-0 items-center gap-0 sm:gap-2">

@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
   images: {
     formats: ['image/avif', 'image/webp'],
     deviceSizes: [390, 640, 768, 1024, 1280, 1440, 1920],
-    imageSizes: [28, 36, 64, 128, 256, 465, 715],
+    imageSizes: [28, 36, 64, 72, 144, 256, 465, 715],
   },
   async rewrites() {
     return [
@@ -38,7 +38,18 @@ const nextConfig: NextConfig = {
     return [
       {
         source: '/:prefix(admin|api|preview)/:path*',
-        headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow' }],
+        headers: [
+          { key: 'X-Robots-Tag', value: 'noindex, nofollow' },
+          { key: 'Cache-Control', value: 'private, no-store' },
+        ],
+      },
+      {
+        source: '/((?!_next/|admin/|api/|preview/|uploads/).*)',
+        headers: [
+          // Public cacheable pages without `no-store` enable instant bfcache
+          // restoration and edge/browser reuse while staying fresh.
+          { key: 'Cache-Control', value: 'public, max-age=60, s-maxage=300, stale-while-revalidate=3600' },
+        ],
       },
       {
         source: '/:path*',
