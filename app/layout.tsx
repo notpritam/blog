@@ -7,9 +7,9 @@ import { rootMetadata } from '@/lib/seo/metadata';
 import { getSettings } from '@/lib/settings';
 import './globals.css';
 
-const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'swap' });
-const interTight = Inter_Tight({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-inter-tight', display: 'swap' });
-const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains-mono', display: 'swap' });
+const inter = Inter({ subsets: ['latin'], variable: '--font-inter', display: 'optional', preload: false });
+const interTight = Inter_Tight({ subsets: ['latin'], weight: ['500', '600'], variable: '--font-inter-tight', display: 'optional', preload: false });
+const mono = JetBrains_Mono({ subsets: ['latin'], weight: ['400', '500'], variable: '--font-jetbrains-mono', display: 'optional', preload: false });
 
 const THEME_INIT = `(function(){try{var t=localStorage.getItem('theme');if(t!=='dark'&&t!=='light'){t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.dataset.theme=t}catch(e){}})()`;
 
