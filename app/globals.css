@@ -14,6 +14,11 @@
   --code-bg: #ffffff;
   --code-border: #d4d4d4;
   --inline-code-bg: #f3f3f4;
+  --heat-0: #e8e8ea;
+  --heat-1: #efc5b8;
+  --heat-2: #df927b;
+  --heat-3: #cb6547;
+  --heat-4: #a6381c;
   --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
   --font-display: var(--font-inter-tight), var(--font-sans);
   --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
@@ -39,6 +44,11 @@
   --code-bg: #121214;
   --code-border: #36363a;
   --inline-code-bg: #1d1d20;
+  --heat-0: #222226;
+  --heat-1: #4f281f;
+  --heat-2: #7f3827;
+  --heat-3: #b84c32;
+  --heat-4: #e46b4e;
   color-scheme: dark;
 }
 
@@ -61,6 +71,11 @@
     --code-bg: #121214;
     --code-border: #36363a;
     --inline-code-bg: #1d1d20;
+    --heat-0: #222226;
+    --heat-1: #4f281f;
+    --heat-2: #7f3827;
+    --heat-3: #b84c32;
+    --heat-4: #e46b4e;
     color-scheme: dark;
   }
 }
@@ -81,16 +96,18 @@
   --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
 }
 
-html { scroll-padding-top: calc(var(--header-h) + 24px); }
-@media (prefers-reduced-motion: no-preference) {
-  html { scroll-behavior: smooth; }
+@layer base {
+  html { scroll-padding-top: calc(var(--header-h) + 24px); }
+  @media (prefers-reduced-motion: no-preference) {
+    html { scroll-behavior: smooth; }
+  }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  a { color: inherit; text-decoration: none; }
+  img { max-width: 100%; height: auto; display: block; }
+  button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  h1, h2, h3, h4, p { margin: 0; }
 }
-body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
-a { color: inherit; text-decoration: none; }
-img { max-width: 100%; height: auto; display: block; }
-button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
-h1, h2, h3, h4, p { margin: 0; }
 
 /* Layered so Tailwind utilities on the same element (py-14, px-0, …) win. */
 @layer components {

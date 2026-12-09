@@ -10,6 +10,23 @@ test('home shows featured post, grid, and WebSite json-ld', async ({ page }) => 
   await expect(page.locator('html')).toHaveAttribute('data-theme', /light|dark/);
 });
 
+test('about page renders GitHub activity, office work, projects, writing, and Person json-ld', async ({ page }) => {
+  const res = await page.goto('/about');
+  expect(res?.status()).toBe(200);
+  await expect(page.getByRole('heading', { level: 1 })).toHaveText('Pritam Sharma');
+  await expect(page.getByRole('heading', { name: /Code & commit history/i })).toBeVisible();
+  await expect(page.getByRole('img', { name: /GitHub contribution graph/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Founding Engineer at Emergent/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Things I build outside the office/i })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Bug Dossier' })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'FoundKeep' })).toBeVisible();
+  await expect(page.getByRole('link', { name: 'Second post' })).toBeVisible();
+  const ld = await page.locator('script[type="application/ld+json"]').first().textContent();
+  expect(ld).toContain('"@type":"Person"');
+  const overflow = await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
+  expect(overflow).toBe(false);
+});
+
 test('article renders body, toc, tags, metadata, and BlogPosting json-ld', async ({ page }) => {
   const res = await page.goto('/first-post');
   expect(res?.status()).toBe(200);
