@@ -100,26 +100,31 @@ Static layout polish is only half the feel of a great web app. Emil Kowalski's s
 
 * * *
 
-## Where I keep design references and skills like these
+## Explore all 4 skills as a live FoundKeep collection (1 command)
 
 Finding great design systems, Claude skills, and live UI demos is the easy part. Remembering where you saw them two weeks later — when you're actually building a new page — is where browser bookmarks fall apart.
 
-That's why I built **[FoundKeep](https://foundkeep.app/r/blog-claude-design)**.
+That's why I built **[FoundKeep](https://foundkeep.app/r/blog-claude-design)** — a visual library for pages, full-page screenshots, highlights, and X threads that your AI agents can read directly over MCP.
 
-It's a private visual library for pages, full-page screenshots, highlights, and X threads that keeps the original source attached and searchable. More importantly for workflows like this: **you can connect FoundKeep to Claude Code over MCP**, so your agent can read the exact design references and UI inspirations you've saved while it builds.
+I put all 4 skills from this guide into a live public collection: **[4 Free Claude Code Design Skills on FoundKeep](https://foundkeep.app/r/blog-fk-skills)**. You can connect FoundKeep to Claude Code and explore this saved collection in **one command** (zero API keys — Claude opens FoundKeep in your browser once for OAuth sign-in):
+
+```bash
+claude mcp add --transport http foundkeep https://foundkeep.app/api/mcp && claude "Use FoundKeep's read_collection_by_slug tool to explore the 'claude-code-design-skills' collection and help me install the skills I need"
+```
 
 ![The FoundKeep library showing visual collections, saved websites, screenshots, and AI agent MCP integration](./foundkeep-library.webp "FoundKeep — save design inspiration, Claude skills, screenshots, and threads in one library your AI agents can actually search.")
 
 > [!TIP]
-> **Try FoundKeep free:** [foundkeep.app](https://foundkeep.app/r/blog-claude-design) — save great sites, screenshots, and threads as you browse, then hand your curated reference folders straight to Claude Code. You can also read the full story of [why I built FoundKeep](/bookmarks-forget-why-you-saved-them-so-i-built-foundkeep).
+> **Browse or follow the live collection:** [foundkeep.app/notpritamsharma/claude-code-design-skills](https://foundkeep.app/r/blog-fk-skills) — save great sites, screenshots, and threads as you browse, then hand your curated reference collections straight to Claude Code. You can also read [why I built FoundKeep](/bookmarks-forget-why-you-saved-them-so-i-built-foundkeep).
 
 * * *
 
 ## Quick reference
 
-| Skill | What it fixes | Install command | Link |
+| Tool / Skill | What it fixes | Install command | Link |
 |---|---|---|---|
 | **Hallmark** | Typography, grids & agency themes | `npx skills add nutlope/hallmark -g` | [usehallmark.com](https://usehallmark.com) |
 | **Hairline** | Interactive 1px isometric SVGs | `npx skills add lucasmarkes/hairline` | [lucasmarkes.com/lab/hairline](https://lucasmarkes.com/lab/hairline) |
 | **Impeccable** | Layout audit, clutter & 390px polish | `npx skills add pbakaus/impeccable` | [impeccable.style](https://impeccable.style) |
 | **Emil Design Eng** | Spring motion & tactile UI feel | `npx skills add emilkowalski/skills --skill emil-design-eng` | [emilkowal.ski](https://emilkowal.ski) |
+| **FoundKeep MCP** | Live collection + saved references in Claude | `claude mcp add --transport http foundkeep https://foundkeep.app/api/mcp` | [Open collection](https://foundkeep.app/r/blog-fk-skills) |
