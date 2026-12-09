@@ -1,11 +1,11 @@
 ---
 title: 4 Free Claude Code Design Skills That End AI Slop
-subtitle: Every install command, live link, and real showcase example from the Short — Hallmark, Hairline, Impeccable, and Emil Kowalski's design engineering skills.
+subtitle: One-line install commands, real showcase examples, and when to use Hallmark, Hairline, Impeccable, and Emil Kowalski's design engineering skills in Claude Code.
 slug: 4-free-claude-code-design-skills
-tags: [claude-code, design, skills, agents, tools]
+tags: [claude-code, design, skills, agents, tools, mcp]
 cover: ./cover.webp
 cover_alt: Four real design skill outputs side by side: Hallmark agency site, Hairline interactive isometric SVG, Impeccable UI audit, and Emil Kowalski's Dynamic Island and Sonner toast
-seo_description: All 4 free Claude Code design skills from the Short — Hallmark, Hairline, Impeccable, and Emil Design Eng — with one-line install commands, real examples, and links.
+seo_description: Install 4 free open-source Claude Code design skills — Hallmark, Hairline, Impeccable, and Emil Design Eng — to fix generic AI layouts in one command.
 ---
 
 Most websites built with Claude Code look the same out of the box: dark purple gradients, floating bento cards, random spacing, and flat buttons. Not because Claude can't write good CSS, but because without clear design constraints it falls back to its safest average.
@@ -128,3 +128,19 @@ claude mcp add --transport http foundkeep https://foundkeep.app/api/mcp && claud
 | **Impeccable** | Layout audit, clutter & 390px polish | `npx skills add pbakaus/impeccable` | [impeccable.style](https://impeccable.style) |
 | **Emil Design Eng** | Spring motion & tactile UI feel | `npx skills add emilkowalski/skills --skill emil-design-eng` | [emilkowal.ski](https://emilkowal.ski) |
 | **FoundKeep MCP** | Live collection + saved references in Claude | `claude mcp add --transport http foundkeep https://foundkeep.app/api/mcp` | [Open collection](https://foundkeep.app/r/blog-fk-skills) |
+
+* * *
+
+## Frequently asked questions
+
+### How do I install Claude Code design skills?
+Run any `npx skills add <repo>` command in your terminal (for example `npx skills add nutlope/hallmark -g`). Each skill drops structured design rules and slash commands directly into your agent skills folder, ready to use in your next Claude Code session. If you maintain many agent skills across projects, see how I keep them scoped cleanly in [Scoped Skills](/scoped-skills).
+
+### What order should I use these 4 skills in?
+Use them in the same order you design a real product: pick a visual system with **Hallmark** before generating the page, generate crisp technical diagrams with **Hairline** where visuals matter (similar to why I built [claude-canvas](/i-got-tired-of-claude-s-misaligned-ascii-diagrams-so-i-built-claude-canvas) to replace misaligned ASCII diagrams), run **Impeccable** (`/audit` and `/polish`) to strip layout clutter across desktop and mobile, and finish with **Emil Design Eng** for spring motion and tactile interactions.
+
+### Do Hallmark, Hairline, Impeccable, and Emil Design Eng work outside Claude Code?
+Yes. Because they ship as standard `SKILL.md` agent skills via `npx skills add`, you can install and use them across **Claude Code**, **Cursor**, and **Codex**.
+
+### How do I give Claude Code my own saved design references?
+Run `claude mcp add --transport http foundkeep https://foundkeep.app/api/mcp` once to connect [FoundKeep](https://foundkeep.app/r/blog-fk-skills) over OAuth MCP. Whenever you save a landing page, UI screenshot, or skill collection, Claude Code can search and read those exact references while it builds.
