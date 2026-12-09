@@ -4,6 +4,7 @@ import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { cache } from 'react';
 import { ArticleBody } from '@/components/article/article-body';
 import { ArticleHeader } from '@/components/article/article-header';
+import { FoundKeepPromo } from '@/components/article/foundkeep-promo';
 import { MoreWriting } from '@/components/article/more-writing';
 import { PrevNext } from '@/components/article/prev-next';
 import { TocNav } from '@/components/article/toc-nav';
@@ -73,12 +74,14 @@ export default async function ArticlePage({ params }: Params) {
               ))}
             </ul>
           )}
+          <FoundKeepPromo slug={post.slug} variant="banner" />
           <PrevNext older={older} newer={newer} />
           <MoreWriting posts={related} settings={s} />
         </article>
         <aside className="hidden lg:block">
           <div className="sticky" style={{ top: 'calc(var(--header-h) + 32px)' }}>
             <TocNav items={post.toc} />
+            <FoundKeepPromo slug={post.slug} variant="rail" />
           </div>
         </aside>
       </div>
