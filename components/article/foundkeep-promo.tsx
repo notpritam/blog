@@ -1,4 +1,5 @@
 import Link from 'next/link';
+import { ArrowRight } from '@/components/site/brand';
 import { CopyCommand } from './copy-command';
 
 const FOUNDKEEP_URL = 'https://foundkeep.app/r/blog-fk-promo';
@@ -19,10 +20,10 @@ export function FoundKeepPromo({
     return (
       <aside
         aria-label="FoundKeep"
-        className="mt-8 border border-dashed border-line bg-bg-muted p-4"
+        className="panel mt-8 p-4"
       >
         <p className="eyebrow">Built by Pritam</p>
-        <p className="h-display mt-2 text-[17px] font-semibold">FoundKeep</p>
+        <p className="h-display mt-2 text-[17px] font-semibold tracking-[-0.02em]">FoundKeep</p>
         <p className="mt-2 text-[13px] leading-[20px] text-text-soft">
           Save design references, skills, screenshots, and X threads with their source attached — and connect them to Claude Code in one command.
         </p>
@@ -31,15 +32,15 @@ export function FoundKeepPromo({
             href={FOUNDKEEP_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="btn-accent !text-[var(--accent-ink)] w-full justify-center"
+            className="tb tb--brand w-full"
           >
-            Try FoundKeep →
+            Try FoundKeep <ArrowRight size={13} className="tb__arrow" />
           </a>
           <a
             href={FOUNDKEEP_COLLECTION_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="link-hover text-center font-mono text-[11px] uppercase tracking-[0.3px] text-meta"
+            className="tb tb--sm tb--ghost w-full"
           >
             Live skills collection
           </a>
@@ -51,11 +52,11 @@ export function FoundKeepPromo({
   return (
     <aside
       aria-label="FoundKeep"
-      className="mt-14 border border-dashed border-line bg-bg-muted p-6 sm:p-7"
+      className="panel mt-14 p-6 sm:p-8"
     >
-      <p className="eyebrow">Save references like these · Built by Pritam</p>
-      <h2 className="h-display mt-2 text-[24px] font-semibold leading-[1.25]">
-        FoundKeep — a visual library your AI agents can actually read
+      <p className="eyebrow eyebrow--accent">Save references like these · Built by Pritam</p>
+      <h2 className="h-display mt-2.5 text-[24px] font-medium leading-[1.2] sm:text-[27px]">
+        FoundKeep — a visual library your AI agents can <em>actually read</em>
       </h2>
       <p className="mt-3 max-w-[620px] text-[15px] leading-[25px] text-text-soft">
         Every time you find a great design system, Claude skill, screenshot, or X thread, browser bookmarks lose the context. FoundKeep keeps the full page, screenshot, highlight, and source together — readable directly inside Claude Code over OAuth MCP (no API keys).
@@ -66,21 +67,21 @@ export function FoundKeepPromo({
           href={FOUNDKEEP_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="btn-accent !text-[var(--accent-ink)]"
+          className="tb tb--brand"
         >
-          Try FoundKeep free →
+          Try FoundKeep free <ArrowRight size={13} className="tb__arrow" />
         </a>
         <a
           href={FOUNDKEEP_COLLECTION_URL}
           target="_blank"
           rel="noopener noreferrer"
-          className="link-hover inline-flex h-10 items-center border border-dashed border-line px-4 text-[13px] font-medium"
+          className="tb tb--tertiary"
         >
           Open live skills collection
         </a>
         <Link
           href={`/${FOUNDKEEP_STORY_SLUG}`}
-          className="link-hover inline-flex h-10 items-center px-2 font-mono text-[12px] uppercase tracking-[0.3px] text-meta"
+          className="tb tb--ghost"
         >
           Why I built it
         </Link>

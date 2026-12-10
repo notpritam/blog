@@ -1,26 +1,36 @@
 import Image from 'next/image';
 import Link from 'next/link';
+import { ArrowRight } from '@/components/site/brand';
+import { formatDate } from '@/lib/format';
 import type { PostSummary } from '@/lib/posts/types';
 import type { Settings } from '@/lib/settings';
 import { AuthorChip } from './author-chip';
-import { formatDate } from '@/lib/format';
 
 export function FeaturedPost({ post, settings }: { post: PostSummary; settings: Settings }) {
   return (
-    <article className="dashed-b grid gap-8 py-12 md:grid-cols-[minmax(0,1fr)_465px] md:items-center">
-      <div>
-        <p className="eyebrow">{post.featured && <span className="text-accent">Featured · </span>}<time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time></p>
-        <h2 className="h-display mt-4 text-[28px] font-medium leading-[1.25]">
-          <Link href={`/${post.slug}`} className="link-hover">{post.title}</Link>
-        </h2>
-        <p className="mt-4 text-[18px] leading-[27px] text-text-soft">{post.subtitle || post.excerpt}</p>
-        <div className="mt-6"><AuthorChip settings={settings} /></div>
-      </div>
+    <article className="post-card featured">
       {post.coverPath && (
-        <Link href={`/${post.slug}`} aria-hidden="true" tabIndex={-1} className="block">
-          <Image src={post.coverPath} alt={post.coverAlt} width={465} height={248} sizes="(min-width: 768px) 465px, 100vw" className="aspect-[1.88] w-full object-cover" priority />
+        <Link href={`/${post.slug}`} aria-hidden="true" tabIndex={-1} className="post-card__cover">
+          <Image src={post.coverPath} alt={post.coverAlt} width={640} height={340} sizes="(min-width: 860px) 640px, 100vw" priority />
         </Link>
       )}
+      <div className="post-card__copy">
+        <p className="post-card__meta items-center">
+          {post.featured ? <span className="pill">Featured</span> : post.tags[0] ? <span>{post.tags[0]}</span> : null}
+          <time dateTime={post.publishedAt}>{formatDate(post.publishedAt)}</time>
+          <span>{post.readingMinutes} min</span>
+        </p>
+        <h2 className="post-card__title">
+          <Link href={`/${post.slug}`}>{post.title}</Link>
+        </h2>
+        <p className="post-card__desc">{post.subtitle || post.excerpt}</p>
+        <div className="post-card__bottom">
+          <div>
+            <AuthorChip settings={settings} />
+            <span className="tb tb--sm tb--primary" aria-hidden="true">Read the post <ArrowRight size={13} className="tb__arrow" /></span>
+          </div>
+        </div>
+      </div>
     </article>
   );
 }

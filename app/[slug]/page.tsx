@@ -61,16 +61,16 @@ export default async function ArticlePage({ params }: Params) {
   const { older, newer } = getAdjacent(db, post);
   const related = listRelated(db, post, 2);
   return (
-    <div className="page-wide">
+    <div className="page-wide article-page">
       <JsonLd data={[blogPostingJsonLd(post, s, base), breadcrumbJsonLd([{ name: 'Writing', url: `${base}/` }, { name: post.title, url }])]} />
-      <div className="grid gap-12 py-12 lg:grid-cols-[minmax(0,1fr)_var(--rail)]">
+      <div className="grid gap-12 py-10 md:py-12 lg:grid-cols-[minmax(0,1fr)_var(--rail)] lg:gap-16">
         <article className="min-w-0 max-w-[var(--page)]">
           <ArticleHeader post={post} settings={s} url={url} />
           <ArticleBody html={post.bodyHtml} />
           {post.tags.length > 0 && (
             <ul className="mt-12 flex flex-wrap gap-2" aria-label="Tags">
               {post.tags.map((t) => (
-                <li key={t}><Link href={`/tag/${encodeURIComponent(t)}`} className="link-hover inline-block border border-dashed border-line px-3 py-1.5 text-[13px]">{t}</Link></li>
+                <li key={t}><Link href={`/tag/${encodeURIComponent(t)}`} className="tb tb--sm tb--tertiary">{t}</Link></li>
               ))}
             </ul>
           )}

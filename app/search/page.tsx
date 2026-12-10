@@ -16,10 +16,13 @@ export default async function SearchPage({ searchParams }: { searchParams: Promi
   const results = q ? searchPublished(db, q) : [];
   return (
     <div className="page-wide">
-      <section className="dashed-b py-12">
-        <h1 className="h-display text-[36px] font-semibold">Search</h1>
-        <div className="mt-6 max-w-[560px]"><SearchForm defaultValue={q} autoFocus /></div>
-        {q && <p className="mt-4 text-text-soft" aria-live="polite">{results.length} {results.length === 1 ? 'result' : 'results'} for “{q}”</p>}
+      <section className="intro dashed-b">
+        <div>
+          <p className="eyebrow eyebrow--accent">Search</p>
+          <h1 className="intro__title intro__title--sm">Find a <em>story</em></h1>
+          <div className="mt-7 max-w-[560px]"><SearchForm defaultValue={q} autoFocus /></div>
+          {q && <p className="results-meta" aria-live="polite">{results.length} {results.length === 1 ? 'result' : 'results'} for “{q}”</p>}
+        </div>
       </section>
       {q && <PostGrid posts={results} settings={s} headingLevel="h2" />}
     </div>

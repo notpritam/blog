@@ -16,7 +16,10 @@ export function rootMetadata(s: Settings): Metadata {
         'application/feed+json': [{ url: `${base}/feed.json`, title: `${s.site_title} · JSON Feed` }],
       },
     },
-    icons: { icon: '/icon.png', apple: '/apple-icon.png' },
+    icons: {
+      icon: [{ url: '/favicon.svg', type: 'image/svg+xml' }, { url: '/icon.png', sizes: '64x64', type: 'image/png' }],
+      apple: '/apple-icon.png',
+    },
     openGraph: { type: 'website', siteName: s.site_title, url: base, title: `${s.site_title} · Blog`, description: s.site_description, images: [{ url: `${base}/og/site.png`, width: 1200, height: 630 }] },
     twitter: { card: 'summary_large_image', title: `${s.site_title} · Blog`, description: s.site_description, images: [`${base}/og/site.png`] },
     robots: { index: true, follow: true, googleBot: { index: true, follow: true, 'max-image-preview': 'large', 'max-snippet': -1 } },

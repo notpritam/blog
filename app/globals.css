@@ -1,54 +1,141 @@
 @import "tailwindcss";
 
+/*
+ * Ultramarine & Bone: the notpritam.in design system, shared with the portfolio
+ * (portfolio-v2 app/editorial/system.css). Bone paper, ink, one ultramarine accent,
+ * Geist + Instrument Serif italic + Geist Mono, and the tactile button recipes.
+ */
 :root {
-  --bg: #ffffff;
-  --bg-muted: #f6f6f7;
-  --ink: #111111;
-  --text: #262626;
-  --text-soft: rgba(38, 38, 38, 0.72);
-  --meta: #707070;
-  --line: #d4d4d4;
-  --line-soft: #e8e8e8;
-  --accent: #b64326;
+  /* Paper & ink */
+  --bg: #f6f5f0;
+  --bg-muted: #eeede6;
+  --card: #ffffff;
+  --ink: #0d0e12;
+  --text: #2a2c35;
+  --text-soft: #474954;
+  --meta: #62646e;
+  --faint: #9a9ca6;
+  --line: #d2d1c8;
+  --line-soft: #e2e1d9;
+
+  /* Ultramarine: the one accent. Soft and tint are its duotone partners. */
+  --accent: #2b3cf7;
+  --accent-hi: #5b69ff;
   --accent-ink: #ffffff;
+  --accent-soft: #eceeff;
+  --accent-tint: #c9cfff;
+  --accent-rgb: 43, 60, 247;
+
   --code-bg: #ffffff;
-  --code-border: #d4d4d4;
-  --inline-code-bg: #f3f3f4;
-  --heat-0: #e8e8ea;
-  --heat-1: #efc5b8;
-  --heat-2: #df927b;
-  --heat-3: #cb6547;
-  --heat-4: #a6381c;
-  --font-sans: var(--font-inter), system-ui, -apple-system, sans-serif;
-  --font-display: var(--font-inter-tight), var(--font-sans);
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, "SFMono-Regular", monospace;
+  --code-border: #e2e1d9;
+  --inline-code-bg: #eceae2;
+
+  /* GitHub heatmap, in ultramarine */
+  --heat-0: #e4e3db;
+  --heat-1: #c9cfff;
+  --heat-2: #96a2ff;
+  --heat-3: #5564ff;
+  --heat-4: #2231dc;
+
+  /* Quiet surfaces: hover washes, the nav well, the header glass */
+  --quiet-hover: rgba(13, 14, 18, 0.055);
+  --quiet-press: rgba(13, 14, 18, 0.1);
+  --well: rgba(13, 14, 18, 0.04);
+  --well-ring: rgba(13, 14, 18, 0.05);
+  --card-lift: 0 20px 44px rgba(13, 14, 18, 0.07);
+
+  /* Tactile button recipes (after Emergent DC): a lit top edge, a crisp hairline, a layered drop. */
+  --tb-primary-bg: linear-gradient(180deg, #1d1f27 0%, #07080b 100%);
+  --tb-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.08),
+    0 0 0 0.5px #000, 0 2px 6px -1px rgba(0, 0, 0, 0.25), 0 6px 16px -4px rgba(0, 0, 0, 0.18);
+  --tb-primary-pressed-bg: #07080b;
+  --tb-primary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 0.5px #000;
+
+  --tb-brand-bg: linear-gradient(180deg, #5564ff 0%, #2b3cf7 55%, #2231dc 100%);
+  --tb-brand-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.12),
+    0 0 0 0.5px #101a8f, 0 1px 2px rgba(16, 26, 143, 0.28), 0 6px 14px -4px rgba(43, 60, 247, 0.42);
+  --tb-brand-pressed-bg: #2231dc;
+  --tb-brand-pressed-shadow: inset 0 1px 2px rgba(8, 14, 90, 0.55), 0 0 0 0.5px #101a8f;
+
+  --tb-tertiary-bg: linear-gradient(180deg, #ffffff 0%, #f4f4f1 100%);
+  --tb-tertiary-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.22), 0 1px 0 rgba(0, 0, 0, 0.12),
+    0 2px 6px -1px rgba(0, 0, 0, 0.1), 0 6px 16px -4px rgba(0, 0, 0, 0.08);
+  --tb-tertiary-hover: brightness(0.97);
+  --tb-tertiary-pressed-bg: #ecece8;
+  --tb-tertiary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.14), 0 0 0 0.5px rgba(0, 0, 0, 0.24);
+
+  --tb-outline-shadow: inset 0 0 0 1px var(--line);
+  --tb-transition: filter 0.15s ease, translate 0.1s ease, box-shadow 0.15s ease, background-color 0.15s ease,
+    color 0.15s ease;
+
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-sans);
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
+  --font-code: var(--font-jetbrains-mono), var(--font-mono);
+
   --page: 930px;
-  --page-wide: 1256px;
+  --page-wide: 1280px;
+  --gutter: clamp(18px, 4vw, 56px);
   --measure: 715px;
   --rail: 230px;
-  --header-h: 72px;
+  --header-h: 68px;
   color-scheme: light;
 }
 
-[data-theme="dark"] {
-  --bg: #0e0e0f;
-  --bg-muted: #161618;
-  --ink: #f4f4f4;
-  --text: #d9d9d9;
-  --text-soft: rgba(217, 217, 217, 0.72);
-  --meta: #8f8f8f;
-  --line: #36363a;
-  --line-soft: #26262a;
-  --accent: #e0664a;
-  --accent-ink: #111111;
-  --code-bg: #121214;
-  --code-border: #36363a;
-  --inline-code-bg: #1d1d20;
-  --heat-0: #222226;
-  --heat-1: #4f281f;
-  --heat-2: #7f3827;
-  --heat-3: #b84c32;
-  --heat-4: #e46b4e;
+/* Night. `.on-night` gives the same tokens to a dark surface on a light page (the footer). */
+[data-theme="dark"],
+.on-night {
+  --bg: #090a0e;
+  --bg-muted: #111319;
+  --card: #14161d;
+  --ink: #f4f3ee;
+  --text: #e0e0db;
+  --text-soft: #bbbcc4;
+  --meta: #9b9da8;
+  --faint: #6c6e7a;
+  --line: #2c2f3a;
+  --line-soft: #1e2029;
+
+  --accent: #7c8aff;
+  --accent-hi: #93a0ff;
+  --accent-ink: #090a0e;
+  --accent-soft: #151936;
+  --accent-tint: #2a3180;
+  --accent-rgb: 124, 138, 255;
+
+  --code-bg: #0f1116;
+  --code-border: #262933;
+  --inline-code-bg: #1a1c25;
+
+  --heat-0: #181b23;
+  --heat-1: #232c7a;
+  --heat-2: #3340c4;
+  --heat-3: #5665ff;
+  --heat-4: #93a0ff;
+
+  --quiet-hover: rgba(255, 255, 255, 0.07);
+  --quiet-press: rgba(255, 255, 255, 0.12);
+  --well: rgba(255, 255, 255, 0.06);
+  --well-ring: rgba(255, 255, 255, 0.07);
+  --card-lift: 0 20px 44px rgba(0, 0, 0, 0.5);
+
+  --tb-primary-bg: linear-gradient(180deg, #2a2d38 0%, #15171e 100%);
+  --tb-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+    0 0 0 0.5px rgba(255, 255, 255, 0.22), 0 2px 6px -1px rgba(0, 0, 0, 0.5), 0 6px 16px -4px rgba(0, 0, 0, 0.4);
+  --tb-primary-pressed-bg: #111319;
+  --tb-primary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.18);
+
+  --tb-tertiary-bg: linear-gradient(180deg, #23262f 0%, #181b23 100%);
+  --tb-tertiary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 0.5px rgba(255, 255, 255, 0.17),
+    0 1px 0 rgba(0, 0, 0, 0.5), 0 2px 6px -1px rgba(0, 0, 0, 0.45), 0 6px 16px -4px rgba(0, 0, 0, 0.35);
+  --tb-tertiary-hover: brightness(1.16);
+  --tb-tertiary-pressed-bg: #14161d;
+  --tb-tertiary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+
   color-scheme: dark;
 }
 
@@ -58,31 +145,59 @@
    gets a dark page instead of the light default. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #0e0e0f;
-    --bg-muted: #161618;
-    --ink: #f4f4f4;
-    --text: #d9d9d9;
-    --text-soft: rgba(217, 217, 217, 0.72);
-    --meta: #8f8f8f;
-    --line: #36363a;
-    --line-soft: #26262a;
-    --accent: #e0664a;
-    --accent-ink: #111111;
-    --code-bg: #121214;
-    --code-border: #36363a;
-    --inline-code-bg: #1d1d20;
-    --heat-0: #222226;
-    --heat-1: #4f281f;
-    --heat-2: #7f3827;
-    --heat-3: #b84c32;
-    --heat-4: #e46b4e;
+    --bg: #090a0e;
+    --bg-muted: #111319;
+    --card: #14161d;
+    --ink: #f4f3ee;
+    --text: #e0e0db;
+    --text-soft: #bbbcc4;
+    --meta: #9b9da8;
+    --faint: #6c6e7a;
+    --line: #2c2f3a;
+    --line-soft: #1e2029;
+    --accent: #7c8aff;
+    --accent-hi: #93a0ff;
+    --accent-ink: #090a0e;
+    --accent-soft: #151936;
+    --accent-tint: #2a3180;
+    --accent-rgb: 124, 138, 255;
+    --code-bg: #0f1116;
+    --code-border: #262933;
+    --inline-code-bg: #1a1c25;
+    --heat-0: #181b23;
+    --heat-1: #232c7a;
+    --heat-2: #3340c4;
+    --heat-3: #5665ff;
+    --heat-4: #93a0ff;
+    --quiet-hover: rgba(255, 255, 255, 0.07);
+    --quiet-press: rgba(255, 255, 255, 0.12);
+    --well: rgba(255, 255, 255, 0.06);
+    --well-ring: rgba(255, 255, 255, 0.07);
+    --card-lift: 0 20px 44px rgba(0, 0, 0, 0.5);
+    --tb-primary-bg: linear-gradient(180deg, #2a2d38 0%, #15171e 100%);
+    --tb-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.06),
+      0 0 0 0.5px rgba(255, 255, 255, 0.22), 0 2px 6px -1px rgba(0, 0, 0, 0.5), 0 6px 16px -4px rgba(0, 0, 0, 0.4);
+    --tb-primary-pressed-bg: #111319;
+    --tb-primary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.18);
+    --tb-tertiary-bg: linear-gradient(180deg, #23262f 0%, #181b23 100%);
+    --tb-tertiary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 0.5px rgba(255, 255, 255, 0.17),
+      0 1px 0 rgba(0, 0, 0, 0.5), 0 2px 6px -1px rgba(0, 0, 0, 0.45), 0 6px 16px -4px rgba(0, 0, 0, 0.35);
+    --tb-tertiary-hover: brightness(1.16);
+    --tb-tertiary-pressed-bg: #14161d;
+    --tb-tertiary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
     color-scheme: dark;
   }
+}
+
+/* Phones: the header scrolls away (see .np-header), so nothing needs to clear it. */
+@media (max-width: 860px) {
+  :root { --header-h: 0px; }
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-muted: var(--bg-muted);
+  --color-card: var(--card);
   --color-ink: var(--ink);
   --color-text: var(--text);
   --color-text-soft: var(--text-soft);
@@ -91,9 +206,11 @@
   --color-line-soft: var(--line-soft);
   --color-accent: var(--accent);
   --color-accent-ink: var(--accent-ink);
-  --font-sans: var(--font-inter), system-ui, sans-serif;
-  --font-display: var(--font-inter-tight), var(--font-inter), system-ui, sans-serif;
-  --font-mono: var(--font-jetbrains-mono), ui-monospace, monospace;
+  --color-accent-soft: var(--accent-soft);
+  --font-sans: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-display: var(--font-geist-sans), -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+  --font-serif: var(--font-instrument-serif), "Instrument Serif", "Iowan Old Style", Georgia, serif;
+  --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
 }
 
 @layer base {
@@ -101,66 +218,276 @@
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
   }
-  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; }
+  body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility; overflow-x: clip; }
   a { color: inherit; text-decoration: none; }
   img { max-width: 100%; height: auto; display: block; }
   button { font: inherit; color: inherit; background: none; border: 0; cursor: pointer; }
-  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 2px; }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
+  ::selection { background: rgba(var(--accent-rgb), 0.2); }
   h1, h2, h3, h4, p { margin: 0; }
 }
 
 /* Layered so Tailwind utilities on the same element (py-14, px-0, …) win. */
 @layer components {
-  .page { max-width: var(--page); margin: 0 auto; padding: 0 24px; }
-  .page-wide { max-width: var(--page-wide); margin: 0 auto; padding: 0 24px; }
-  .eyebrow { font-family: var(--font-mono); font-size: 12px; line-height: 1.4; letter-spacing: 0.3px; text-transform: uppercase; color: var(--meta); }
-  .h-display { font-family: var(--font-display); color: var(--ink); letter-spacing: -0.012em; }
-  .dashed-t { border-top: 1px dashed var(--line); }
-  .dashed-b { border-bottom: 1px dashed var(--line); }
-  .dashed-r { border-right: 1px dashed var(--line); }
-  .btn-accent { display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 9999px; background: var(--accent); color: var(--accent-ink); font-weight: 600; font-size: 14px; }
-  .btn-accent:hover { opacity: 0.9; }
+  .page { max-width: var(--page); margin: 0 auto; padding: 0 var(--gutter); }
+  .page-wide { max-width: calc(var(--page-wide) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
+  .eyebrow { font-family: var(--font-mono); font-size: 11px; line-height: 1.4; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--meta); }
+  .eyebrow--accent { color: var(--accent); }
+  .h-display { font-family: var(--font-display); color: var(--ink); letter-spacing: -0.03em; }
+  /* The accent word in a display title is set in the serif italic, the same voice as notpritam.in. */
+  .h-display em, .accent-serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--accent); }
+  .dashed-t { border-top: 1px solid var(--line-soft); }
+  .dashed-b { border-bottom: 1px solid var(--line-soft); }
+  .dashed-r { border-right: 1px solid var(--line-soft); }
+  .link-hover { transition: color 0.15s ease; }
   .link-hover:hover { color: var(--accent); }
-  .skip-link { position: fixed; top: -100px; left: 16px; z-index: 100; padding: 12px 16px; background: var(--ink); color: var(--bg); border-radius: 6px; }
+  .skip-link { position: fixed; top: -100px; left: 16px; z-index: 100; padding: 12px 16px; background: var(--ink); color: var(--bg); border-radius: 9px; }
   .skip-link:focus { top: 12px; }
+
+  /* =========================================================================
+     TACTILE BUTTONS  .tb + .tb--primary | --brand | --tertiary | --outline | --ghost
+     ========================================================================= */
+  .tb {
+    --tb-h: 40px;
+    position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+    height: var(--tb-h); padding: 0 16px; border: 0; border-radius: 11px;
+    font-family: var(--font-sans); font-size: 14px; font-weight: 500; line-height: 1; letter-spacing: -0.006em;
+    white-space: nowrap; text-decoration: none; cursor: pointer; user-select: none;
+    -webkit-tap-highlight-color: transparent; transition: var(--tb-transition);
+  }
+  .tb:active { translate: 0 1px; }
+  .tb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 11px; }
+  .tb svg { flex: none; }
+  .tb--sm { --tb-h: 32px; padding: 0 12px; border-radius: 9px; font-size: 13px; gap: 6px; }
+  .tb--lg { --tb-h: 48px; padding: 0 20px; border-radius: 13px; font-size: 15px; gap: 10px; }
+  .tb--icon { width: var(--tb-h); padding: 0; }
+
+  .tb--primary { color: #fff; background: var(--tb-primary-bg); box-shadow: var(--tb-primary-shadow); }
+  .tb--primary:hover { filter: brightness(1.22); }
+  .tb--primary:active { filter: none; background: var(--tb-primary-pressed-bg); box-shadow: var(--tb-primary-pressed-shadow); }
+
+  .tb--brand { color: #fff; background: var(--tb-brand-bg); box-shadow: var(--tb-brand-shadow); }
+  .tb--brand:hover { filter: brightness(1.1); }
+  .tb--brand:active { filter: none; background: var(--tb-brand-pressed-bg); box-shadow: var(--tb-brand-pressed-shadow); }
+
+  .tb--tertiary { color: var(--ink); background: var(--tb-tertiary-bg); box-shadow: var(--tb-tertiary-shadow); }
+  .tb--tertiary:hover { filter: var(--tb-tertiary-hover); }
+  .tb--tertiary:active { filter: none; background: var(--tb-tertiary-pressed-bg); box-shadow: var(--tb-tertiary-pressed-shadow); }
+
+  .tb--outline { color: var(--text); background: transparent; box-shadow: var(--tb-outline-shadow); }
+  .tb--ghost { color: var(--text); background: transparent; }
+  .tb--outline:hover, .tb--ghost:hover { background: var(--quiet-hover); color: var(--ink); }
+  .tb--outline:active, .tb--ghost:active { background: var(--quiet-press); }
+
+  /* The small arrow that rides inside a button and leans on hover. */
+  .tb__arrow { display: inline-flex; width: 14px; height: 14px; transition: translate 0.25s var(--ease); }
+  .tb:hover .tb__arrow { translate: 2px 0; }
+  .tb:hover .tb__arrow--up { translate: 1.5px -1.5px; }
+  .tb:hover .tb__arrow--back { translate: -2px 0; }
+  .tb__count { font-family: var(--font-mono); font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+
+  /* =========================================================================
+     BRAND MARK  the "not" sign (¬) completing a P
+     ========================================================================= */
+  .np-mark { display: inline-flex; flex: none; color: var(--ink); --mark-not: var(--accent); }
+  .np-mark svg { display: block; }
+  .on-night .np-mark { --mark-not: #93a0ff; }
+
+  /* =========================================================================
+     SITE HEADER  the same bar as notpritam.in
+     ========================================================================= */
+  .np-header {
+    position: sticky; top: 0; z-index: 60;
+    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+    height: var(--header-h); padding: 0 var(--gutter);
+    background: color-mix(in srgb, var(--bg) 86%, transparent);
+    backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
+    border-bottom: 1px solid var(--line-soft);
+    font-family: var(--font-sans);
+  }
+  .np-brand { display: inline-flex; align-items: center; gap: 10px; justify-self: start; color: var(--ink); font-size: 16px; font-weight: 600; letter-spacing: -0.03em; }
+  .np-brand__not { color: var(--meta); font-weight: 500; }
+  .np-nav { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 13px; background: var(--well); box-shadow: inset 0 0 0 1px var(--well-ring); }
+  .np-nav a {
+    display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 12px; border-radius: 9px;
+    color: var(--meta); font-size: 13.5px; font-weight: 500; white-space: nowrap;
+    transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, translate 0.1s ease;
+  }
+  .np-nav a:hover { color: var(--ink); background: var(--quiet-hover); }
+  .np-nav a:active { translate: 0 1px; }
+  .np-nav a[aria-current="page"] { color: var(--ink); background: var(--tb-tertiary-bg); box-shadow: var(--tb-tertiary-shadow); }
+  .np-nav a svg { opacity: 0.55; }
+  .np-header__end { display: flex; align-items: center; justify-self: end; gap: 4px; }
+  .np-header__end .tb--primary { margin-left: 6px; }
+
+  /* Reading progress under the header, on articles (scroll-driven; no JS). */
+  @supports (animation-timeline: scroll()) {
+    @media (prefers-reduced-motion: no-preference) {
+      body:has(.article-page) .np-header::after {
+        content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+        background: var(--accent); transform-origin: left center; transform: scaleX(0);
+        animation: reading-progress linear both; animation-timeline: scroll(root);
+      }
+    }
+  }
+
+  @media (max-width: 860px) {
+    /* Phones: brand and actions on one row, the nav on a second, scrollable row. The bar scrolls away so reading gets the whole screen. */
+    .np-header { position: relative; grid-template-columns: 1fr auto; height: auto; gap: 10px; padding: 10px 14px; }
+    .np-header .np-nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; scrollbar-width: none; }
+    .np-header .np-nav::-webkit-scrollbar { display: none; }
+    .np-header .np-nav a { flex: 1 0 auto; justify-content: center; }
+    .np-brand { font-size: 15px; }
+    .np-header__wide { display: none; }
+  }
+
+  /* =========================================================================
+     PAGE INTRO  eyebrow, display title with a serif-italic accent, a short aside
+     ========================================================================= */
+  .intro { display: grid; gap: 24px 64px; align-items: end; padding: clamp(40px, 5.5vw, 84px) 0 clamp(28px, 3.4vw, 44px); }
+  @media (min-width: 900px) { .intro--split { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
+  .intro__title { margin-top: 14px; font-family: var(--font-display); font-size: clamp(38px, 4.6vw, 62px); font-weight: 500; line-height: 1.06; letter-spacing: -0.038em; color: var(--ink); text-wrap: balance; }
+  .intro__title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--accent); }
+  .intro__title--sm { font-size: clamp(32px, 3.6vw, 46px); }
+  .intro__lede { max-width: 52ch; color: var(--text-soft); font-size: 16px; line-height: 1.65; }
+  .intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+
+  /* =========================================================================
+     FILTER BAR  quiet labels; the chosen one lifts as a white key
+     ========================================================================= */
+  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 0; border-block: 1px solid var(--line-soft); }
+  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; min-width: 0; }
+  .filters a {
+    display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 9px;
+    color: var(--meta); font-size: 13.5px; font-weight: 500; white-space: nowrap; transition: var(--tb-transition);
+  }
+  .filters a:hover { color: var(--ink); background: var(--quiet-hover); }
+  .filters a:active { translate: 0 1px; }
+  .filters a[aria-current="page"] { color: var(--ink); background: var(--tb-tertiary-bg); box-shadow: var(--tb-tertiary-shadow); }
+  .filters a > span { font-family: var(--font-mono); font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  .controls .search-field { width: min(100%, 300px); }
+  @media (max-width: 780px) {
+    /* Filters stay on one line and scroll sideways, with feathered edges. */
+    .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); padding: 6px var(--gutter) 8px;
+      mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 28px), transparent);
+      -webkit-mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 28px), transparent); }
+    .filters::-webkit-scrollbar { display: none; }
+    .filters a { flex: none; }
+    .controls .search-field { width: 100%; }
+  }
+
+  .search-field {
+    display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 12px; border: 1px solid var(--line-soft); border-radius: 10px;
+    background: var(--card); color: var(--meta); transition: border-color 0.2s ease, box-shadow 0.2s ease;
+  }
+  .search-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.14); }
+  .search-field input { width: 100%; min-width: 0; background: transparent; color: var(--ink); font-size: 14.5px; outline: none; }
+  .search-field input::placeholder { color: var(--faint); }
+  .search-field kbd { font-family: var(--font-mono); font-size: 10.5px; color: var(--faint); border: 1px solid var(--line-soft); border-radius: 5px; padding: 1px 5px; }
+
+  .results-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 18px 0 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--meta); }
+
+  /* =========================================================================
+     POST CARDS  the same card as the blog index on notpritam.in
+     ========================================================================= */
+  .post-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); padding: 24px 0 8px; }
+  .post-card {
+    position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
+    border: 1px solid var(--line-soft); border-radius: 18px; background: var(--card);
+    transition: border-color 0.26s var(--ease), transform 0.26s var(--ease), box-shadow 0.26s var(--ease);
+  }
+  .post-card:hover { border-color: rgba(var(--accent-rgb), 0.4); transform: translateY(-3px); box-shadow: var(--card-lift); }
+  .post-card:focus-within { border-color: rgba(var(--accent-rgb), 0.55); }
+  .post-card__cover { position: relative; display: block; background: var(--bg-muted); border-bottom: 1px solid var(--line-soft); overflow: hidden; }
+  .post-card__cover img { width: 100%; aspect-ratio: 1.88; object-fit: cover; transition: transform 0.6s var(--ease); }
+  .post-card:hover .post-card__cover img { transform: scale(1.025); }
+  .post-card__arrow {
+    position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
+    background: #0d0e12; color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 4px 12px -2px rgba(0, 0, 0, 0.4);
+    transition: background-color 0.26s var(--ease), transform 0.26s var(--ease);
+  }
+  .post-card:hover .post-card__arrow { background: #2b3cf7; transform: translate(2px, -2px); }
+  .post-card__copy { display: flex; flex: 1; flex-direction: column; padding: 20px 22px 0; }
+  .post-card__meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--meta); }
+  .post-card__meta > span:first-child { color: var(--accent); }
+  .post-card__title { margin-top: 12px; font-size: 20px; font-weight: 500; line-height: 1.24; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
+  /* The title link covers the whole card, so the card is one target. */
+  .post-card__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 18px; }
+  .post-card__title a:focus-visible { outline: none; }
+  .post-card__title a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
+  .post-card__desc { margin-top: 10px; color: var(--text-soft); font-size: 14.5px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+  .post-card__bottom { margin-top: auto; padding-top: 18px; }
+  .post-card__bottom > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line-soft); font-size: 13px; color: var(--ink); }
+  .post-card__read { display: inline-flex; align-items: center; gap: 5px; font-weight: 500; color: var(--meta); transition: color 0.2s ease; }
+  .post-card:hover .post-card__read { color: var(--accent); }
+
+  /* The featured post: the same card, laid on its side. */
+  .featured { margin-top: 28px; }
+  .featured .post-card__title { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.14; letter-spacing: -0.032em; }
+  .featured .post-card__desc { font-size: 16px; -webkit-line-clamp: 4; }
+  .featured .post-card__copy { padding: clamp(22px, 2.6vw, 36px); }
+  .featured .post-card__bottom { padding-top: 24px; }
+  .featured .post-card__bottom > div { padding: 0; border-top: 0; }
+  @media (min-width: 860px) {
+    .featured { flex-direction: row-reverse; align-items: stretch; }
+    .featured .post-card__cover { flex: 0 0 56%; border-bottom: 0; border-left: 1px solid var(--line-soft); }
+    .featured .post-card__cover img { height: 100%; aspect-ratio: 1.88; object-position: left top; }
+    .featured .post-card__copy { justify-content: center; }
+    .featured .post-card__bottom { margin-top: 0; }
+  }
+  .pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.2); font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+
+  .author-chip { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
+  .author-chip img { border-radius: 999px; box-shadow: 0 0 0 1px var(--line-soft); }
+  a.author-chip { position: relative; z-index: 2; transition: color 0.15s ease; }
+  a.author-chip:hover { color: var(--accent); }
+
+  .pagination { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 28px 0 8px; }
+  .pagination > :last-child { justify-self: end; }
+
+  /* Small soft panels: the FoundKeep card, the empty state. */
+  .panel { border: 1px solid var(--line-soft); border-radius: 18px; background: var(--bg-muted); }
+  .empty { display: grid; justify-items: center; gap: 10px; margin: 28px 0; padding: 56px 24px; border: 1px dashed var(--line); border-radius: 16px; background: var(--card); text-align: center; color: var(--text-soft); }
+  .empty h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.025em; color: var(--ink); }
+
+  /* =========================================================================
+     SITE FOOTER  the night footer of notpritam.in: mark, three columns, the wordmark
+     ========================================================================= */
+  .site-footer { position: relative; margin-top: clamp(72px, 9vw, 128px); padding: clamp(40px, 5vw, 64px) 0 36px; background: #090a0e; color: var(--meta); overflow: hidden; border-top: 1px solid var(--line-soft); }
+  .site-footer__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
+  .site-footer__mark { display: inline-flex; color: #fff; transition: transform 0.6s var(--ease); }
+  .site-footer__mark:hover { transform: translateY(-4px); }
+  .site-footer__lead { display: grid; gap: 18px; max-width: 34ch; }
+  .site-footer__lead p { font-size: 14.5px; line-height: 1.55; color: var(--meta); }
+  .site-footer__cols { display: grid; grid-template-columns: repeat(3, auto); gap: 24px clamp(32px, 6vw, 88px); }
+  .site-footer__cols > div { display: grid; align-content: start; justify-items: start; gap: 4px; }
+  .site-footer__label { margin-bottom: 8px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
+  .site-footer__cols a { display: inline-flex; align-items: center; gap: 5px; padding: 4px 0; font-size: 15px; font-weight: 500; color: #e9eaf0; transition: color 0.15s ease; }
+  .site-footer__cols a svg { opacity: 0.45; }
+  .site-footer__cols a:hover { color: #93a0ff; }
+  .site-footer__word { margin: clamp(32px, 5vw, 64px) 0 0 -0.05em; font-size: clamp(64px, 19.5vw, 300px); font-weight: 600; line-height: 0.8; letter-spacing: -0.07em; color: rgba(255, 255, 255, 0.07); white-space: nowrap; user-select: none; }
+  /* Decoration only: the letters come from CSS, so they are not page text. */
+  .site-footer__word span::before { content: attr(data-w); }
+  .site-footer__word span:first-child { color: rgba(147, 160, 255, 0.22); }
+  .site-footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: clamp(24px, 3vw, 40px); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
+  .site-footer__base a:hover { color: #93a0ff; }
+  @media (max-width: 760px) {
+    .site-footer__top { flex-direction: column; }
+    .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+  }
 }
 
-/*
- * Full-bleed hairlines. Content stays centered in .page-wide, but the horizontal
- * dashed rules of its direct children run from screen edge to screen edge, the way
- * blog.cloudflare.com draws them. <main> is an inline-size container so 100cqw is the
- * usable width without the scrollbar.
- */
+@keyframes reading-progress { to { transform: scaleX(1); } }
+
+@media (prefers-reduced-motion: reduce) {
+  .post-card, .post-card__cover img, .post-card__arrow, .tb, .tb__arrow, .site-footer__mark { transition: none; }
+  .post-card:hover { transform: none; }
+  .post-card:hover .post-card__cover img { transform: none; }
+}
+
 main { container-type: inline-size; }
-.page-wide { --bleed: calc((100cqw - min(100cqw, var(--page-wide))) / 2 + 24px); }
-.page-wide > .dashed-b,
-.page-wide > .dashed-t,
-.page-wide > .post-grid > * { position: relative; }
-.page-wide > .dashed-b { border-bottom-color: transparent; }
-.page-wide > .dashed-t { border-top-color: transparent; }
-.page-wide > .post-grid > * { border-bottom-color: transparent; }
-.page-wide > .dashed-b::after,
-.page-wide > .dashed-t::before,
-.page-wide > .post-grid > *::after {
-  content: ""; position: absolute; left: calc(-1 * var(--bleed)); right: calc(-1 * var(--bleed));
-  border-top: 1px dashed var(--line); pointer-events: none;
-}
-.page-wide > .dashed-b::after, .page-wide > .post-grid > *::after { bottom: -1px; }
-.page-wide > .dashed-t::before { top: -1px; }
-@media (min-width: 768px) {
-  /* each card only bleeds on its outer side; the two halves meet at the column divider */
-  .page-wide > .post-grid > *:nth-child(odd)::after { right: 0; }
-  .page-wide > .post-grid > *:nth-child(even)::after { left: 0; }
-  /* a card alone in the last row draws the whole line itself */
-  .page-wide > .post-grid > *:last-child:nth-child(odd)::after { right: calc(-100% - var(--bleed)); }
-}
 
-.post-grid > * { border-bottom: 1px dashed var(--line); }
-@media (min-width: 768px) {
-  .post-grid > *:nth-child(odd) { border-right: 1px dashed var(--line); }
-  .post-grid > *:last-child:nth-child(odd) { border-right: 0; }
-}
-@media (min-width: 768px) {
-  .post-grid > *:nth-child(odd) { padding-left: 0; }
-  .post-grid > *:nth-child(even) { padding-right: 0; }
-}
+/* The featured card's "Read the post" key is part of the card's one link: it lights and presses with the card. */
+.post-card:hover .post-card__bottom .tb--primary { filter: brightness(1.22); }
+.post-card:hover .post-card__bottom .tb__arrow { translate: 2px 0; }
+.post-card:active .post-card__bottom .tb { translate: 0 1px; }

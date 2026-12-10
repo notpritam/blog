@@ -154,7 +154,7 @@ export function ContributionGraph({ from, levels, countsCsv, total }: Contributi
           {[0, 1, 2, 3, 4].map((lvl) => (
             <span
               key={lvl}
-              className="inline-block h-[10px] w-[10px]"
+              className="inline-block h-[10px] w-[10px] rounded-[2px]"
               style={{ background: `var(--heat-${lvl})` }}
             />
           ))}
@@ -163,7 +163,7 @@ export function ContributionGraph({ from, levels, countsCsv, total }: Contributi
       </div>
 
       <div
-        className="overflow-x-auto border border-line-soft bg-bg-muted/60 px-4 py-4"
+        className="overflow-x-auto rounded-[14px] border border-line-soft bg-card px-4 py-4"
         onMouseLeave={() => setActiveIndex(null)}
       >
         <svg

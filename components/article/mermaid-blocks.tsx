@@ -17,7 +17,11 @@ export function MermaidBlocks() {
       const { default: mermaid } = await import('mermaid');
       if (cancelled) return;
       const dark = document.documentElement.dataset.theme === 'dark';
-      mermaid.initialize({ startOnLoad: false, theme: dark ? 'dark' : 'neutral', securityLevel: 'strict', fontFamily: 'var(--font-sans)' });
+      // Diagrams take the page palette: bone or night surfaces, ultramarine strokes.
+      const themeVariables = dark
+        ? { darkMode: true, background: '#14161d', primaryColor: '#151936', primaryTextColor: '#f4f3ee', primaryBorderColor: '#7c8aff', lineColor: '#9b9da8', secondaryColor: '#181b23', tertiaryColor: '#111319', textColor: '#e0e0db' }
+        : { background: '#ffffff', primaryColor: '#eceeff', primaryTextColor: '#0d0e12', primaryBorderColor: '#2b3cf7', lineColor: '#62646e', secondaryColor: '#f6f5f0', tertiaryColor: '#ffffff', textColor: '#2a2c35' };
+      mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables, securityLevel: 'strict', fontFamily: 'var(--font-sans)' });
       for (const [i, code] of codes.entries()) {
         const pre = code.closest('pre');
         if (!pre) continue;

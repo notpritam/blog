@@ -4,7 +4,8 @@ import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { PostGrid } from '@/components/posts/post-grid';
 import { JsonLd } from '@/components/seo/json-ld';
 import { getDb } from '@/lib/db/client';
-import { getRedirect, listPublished } from '@/lib/posts/queries';
+import { TagFilters } from '@/components/posts/tag-filters';
+import { getRedirect, listPublished, listTags } from '@/lib/posts/queries';
 import { collectionPageJsonLd } from '@/lib/seo/jsonld';
 import { getSettings, siteUrl } from '@/lib/settings';
 
@@ -37,11 +38,13 @@ export default async function TagPage({ params }: Params) {
   return (
     <div className="page-wide">
       <JsonLd data={collectionPageJsonLd(`Tagged ${t}`, `${base}/tag/${encodeURIComponent(t)}`, posts, s, base)} />
-      <section className="dashed-b py-12">
-        <p className="eyebrow">Tag</p>
-        <h1 className="h-display mt-2 text-[36px] font-semibold">{t}</h1>
-        <p className="mt-2 text-text-soft">{total} {total === 1 ? 'post' : 'posts'}</p>
+      <section className="intro">
+        <div>
+          <p className="eyebrow eyebrow--accent">Tag · {total} {total === 1 ? 'post' : 'posts'}</p>
+          <h1 className="intro__title intro__title--sm">Writing on <em>{t}</em></h1>
+        </div>
       </section>
+      <TagFilters tags={listTags(db)} total={listPublished(db, { perPage: 1 }).total} active={t} />
       <PostGrid posts={posts} settings={s} headingLevel="h2" />
     </div>
   );

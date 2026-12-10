@@ -1,5 +1,6 @@
 'use client';
 import { useState } from 'react';
+import { LinkIcon } from '@/components/site/brand';
 
 type CopyState = 'idle' | 'copied' | 'failed';
 
@@ -12,12 +13,12 @@ export function ShareRow({ url, title }: { url: string; title: string }) {
     { label: 'Hacker News', href: `https://news.ycombinator.com/submitlink?u=${enc(url)}&t=${enc(title)}` },
   ];
   return (
-    <div className="flex flex-wrap items-center gap-x-4 gap-y-2 text-[13px]">
-      <span className="eyebrow">Share</span>
-      {links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noopener" className="link-hover">{l.label}</a>)}
+    <div className="flex flex-wrap items-center gap-1">
+      <span className="eyebrow mr-2">Share</span>
+      {links.map((l) => <a key={l.label} href={l.href} target="_blank" rel="noopener" className="tb tb--sm tb--ghost">{l.label}</a>)}
       <button
         type="button"
-        className="link-hover"
+        className="tb tb--sm tb--tertiary ml-1"
         onClick={async () => {
           try {
             await navigator.clipboard.writeText(url);
@@ -28,6 +29,7 @@ export function ShareRow({ url, title }: { url: string; title: string }) {
           setTimeout(() => setCopyState('idle'), 1500);
         }}
       >
+        <LinkIcon size={13} />
         {copyState === 'copied' ? 'Copied' : copyState === 'failed' ? 'Copy failed' : 'Copy link'}
       </button>
     </div>

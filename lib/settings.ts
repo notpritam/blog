@@ -15,7 +15,7 @@ export const SETTING_DEFAULTS = {
   social_linkedin: 'https://www.linkedin.com/in/notpritamsharma/',
   social_x: 'https://x.com/notpritamsharma',
   social_youtube: '',
-  accent: '#b64326',
+  accent: '#2b3cf7',
   google_site_verification: '',
   indexnow_key: '',
   posts_per_page: '10',

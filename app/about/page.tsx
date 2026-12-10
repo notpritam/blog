@@ -4,6 +4,7 @@ import Link from 'next/link';
 import { CommitHistory } from '@/components/about/commit-history';
 import { ContributionGraph } from '@/components/about/contribution-graph';
 import { JsonLd } from '@/components/seo/json-ld';
+import { AccentTitle } from '@/components/site/brand';
 import {
   CAREER_TIMELINE,
   FLAGSHIP_PROJECTS,
@@ -80,7 +81,7 @@ export default function AboutPage() {
       <section className="dashed-b py-14 md:py-16">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
           <div>
-            <p className="eyebrow">About · Bengaluru, India</p>
+            <p className="eyebrow eyebrow--accent">About · Bengaluru, India</p>
             <div className="mt-5 flex items-center gap-4">
               <Image
                 src={s.author_avatar}
@@ -92,7 +93,7 @@ export default function AboutPage() {
                 priority
               />
               <div>
-                <h1 className="h-display text-[34px] font-semibold leading-[1.12] md:text-[42px]">{s.author_name}</h1>
+                <h1 className="h-display text-[34px] font-medium leading-[1.08] tracking-[-0.036em] md:text-[46px]"><AccentTitle text={s.author_name} /></h1>
                 <p className="mt-1 font-mono text-[13px] text-meta">Founding software engineer at Emergent · @notpritam</p>
               </div>
             </div>
@@ -141,7 +142,7 @@ export default function AboutPage() {
                 <a
                   key={item.href}
                   href={item.href}
-                  className="border border-line-soft px-3 py-1.5 font-mono text-[12px] text-meta transition-colors hover:border-line hover:text-ink"
+                  className="tb tb--sm tb--tertiary"
                 >
                   {item.label}
                 </a>

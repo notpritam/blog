@@ -1,49 +1,77 @@
-.prose { max-width: var(--measure); font-size: 16px; line-height: 28px; color: var(--text); }
-.prose > * + * { margin-top: 28px; }
+/* Article-only styles (loaded from app/[slug]/page.tsx): prose, code, callouts, the contents rail, diagrams. */
+/* =========================================================================
+   ARTICLE PROSE  reading stays crisp: Geist at 17px, ink headings, ultramarine links
+   ========================================================================= */
+.prose { max-width: var(--measure); font-size: 17px; line-height: 1.75; color: var(--text); }
+.prose > * + * { margin-top: 26px; }
 .prose p { color: var(--text-soft); }
 .prose strong { color: var(--ink); font-weight: 600; }
-.prose a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: var(--line); text-underline-offset: 3px; }
+.prose a { color: var(--ink); font-weight: 500; text-decoration: underline; text-decoration-color: rgba(var(--accent-rgb), 0.45); text-decoration-thickness: 1.5px; text-underline-offset: 3px; transition: color 0.15s ease, text-decoration-color 0.15s ease; }
 .prose a:hover { text-decoration-color: var(--accent); color: var(--accent); }
-.prose h2 { font-family: var(--font-display); font-size: 36px; line-height: 1.2; font-weight: 600; color: var(--ink); margin-top: 80px; letter-spacing: -0.012em; }
-.prose h3 { font-family: var(--font-display); font-size: 24px; line-height: 1.3; font-weight: 600; color: var(--ink); margin-top: 48px; }
+.prose h2 { font-family: var(--font-display); font-size: clamp(26px, 3vw, 32px); line-height: 1.18; font-weight: 600; color: var(--ink); margin-top: 72px; letter-spacing: -0.032em; text-wrap: balance; }
+.prose h3 { font-family: var(--font-display); font-size: 22px; line-height: 1.3; font-weight: 600; color: var(--ink); margin-top: 44px; letter-spacing: -0.022em; }
 .prose > h2:first-child, .prose > h3:first-child { margin-top: 0; }
-.prose h4 { font-size: 18px; font-weight: 600; color: var(--ink); margin-top: 32px; }
+.prose h4 { font-size: 18px; font-weight: 600; color: var(--ink); margin-top: 32px; letter-spacing: -0.015em; }
 .prose h2 + *, .prose h3 + *, .prose h4 + * { margin-top: 16px; }
-.heading-anchor { margin-left: 0.4em; font-weight: 400; color: var(--meta); text-decoration: none !important; opacity: 0; transition: opacity 120ms; }
+.prose h2 a, .prose h3 a, .prose h4 a { text-decoration: none; }
+.heading-anchor { margin-left: 0.4em; font-weight: 400; color: var(--accent); text-decoration: none !important; opacity: 0; transition: opacity 120ms; }
 .prose h2:hover .heading-anchor, .prose h3:hover .heading-anchor, .heading-anchor:focus { opacity: 1; }
 .prose ul, .prose ol { padding-left: 1.4em; color: var(--text-soft); }
+.prose ul { list-style: disc; }
+.prose ol { list-style: decimal; }
+.prose li::marker { color: var(--accent); }
 .prose li + li { margin-top: 8px; }
 .prose li > p + p { margin-top: 8px; }
-.prose blockquote { border-left: 2px solid var(--ink); padding-left: 20px; color: var(--ink); font-size: 18px; line-height: 30px; }
+.prose blockquote { border-left: 2px solid var(--accent); padding-left: 22px; color: var(--ink); font-family: var(--font-serif); font-style: italic; font-size: 23px; line-height: 1.42; letter-spacing: -0.005em; }
 .prose blockquote p { color: inherit; }
-.prose hr { border: 0; border-top: 1px dashed var(--line); margin-top: 48px; margin-bottom: 48px; }
-.prose img { border: 1px solid var(--line-soft); }
+.prose blockquote code { font-style: normal; }
+.prose hr { border: 0; border-top: 1px solid var(--line-soft); margin-top: 48px; margin-bottom: 48px; }
+.prose img { border: 1px solid var(--line-soft); border-radius: 12px; }
 .prose figure { margin: 0; }
-.prose figcaption { margin-top: 10px; font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.3px; text-transform: uppercase; color: var(--meta); }
-.prose code { font-family: var(--font-mono); font-size: 14px; }
-.prose :not(pre) > code { background: var(--inline-code-bg); border: 1px solid var(--line-soft); border-radius: 4px; padding: 1px 6px; color: var(--ink); }
-.prose pre { position: relative; overflow-x: auto; padding: 20px; border: 1px solid var(--code-border); border-radius: 6px; background: var(--code-bg) !important; font-size: 14px; line-height: 22px; }
+.prose > * + figure { margin-top: 32px; }
+.prose > figure + * { margin-top: 32px; }
+.prose figcaption { margin-top: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--meta); }
+.prose code { font-family: var(--font-code); font-size: 14px; }
+.prose :not(pre) > code { background: var(--inline-code-bg); border: 1px solid var(--line-soft); border-radius: 6px; padding: 1px 6px; color: var(--ink); font-size: 0.86em; }
+.prose pre { position: relative; overflow-x: auto; padding: 20px; border: 1px solid var(--code-border); border-radius: 14px; background: var(--code-bg) !important; font-size: 14px; line-height: 22px; }
 .prose pre code { display: block; min-width: 100%; }
 .prose .shiki span { color: var(--shiki-light); }
 [data-theme="dark"] .prose .shiki span { color: var(--shiki-dark); }
-.code-copy { position: absolute; top: 10px; right: 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.3px; text-transform: uppercase; color: var(--meta); background: var(--bg); border: 1px dashed var(--line); border-radius: 4px; padding: 4px 8px; opacity: 0; transition: opacity 120ms; }
+/* The copy key: a small tactile button that appears with the pointer. */
+.code-copy {
+  position: absolute; top: 10px; right: 10px; display: inline-flex; align-items: center; height: 28px; padding: 0 10px; border-radius: 8px;
+  font-family: var(--font-sans); font-size: 12px; font-weight: 500; color: var(--ink);
+  background: var(--tb-tertiary-bg); box-shadow: var(--tb-tertiary-shadow);
+  opacity: 0; transition: opacity 120ms, var(--tb-transition);
+}
+.code-copy:hover { filter: var(--tb-tertiary-hover); }
+.code-copy:active { translate: 0 1px; filter: none; background: var(--tb-tertiary-pressed-bg); box-shadow: var(--tb-tertiary-pressed-shadow); }
 .prose pre:hover .code-copy, .code-copy:focus { opacity: 1; }
+@media (hover: none) and (pointer: coarse) { .code-copy { opacity: 1; } }
 .prose table { width: 100%; border-collapse: collapse; font-size: 15px; line-height: 24px; }
-.prose th, .prose td { border-bottom: 1px dashed var(--line); padding: 10px 12px; text-align: left; vertical-align: top; }
-.prose th { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.3px; text-transform: uppercase; color: var(--meta); font-weight: 500; }
-.prose .callout { border: 1px dashed var(--line); border-left: 3px solid var(--accent); padding: 16px 20px; background: var(--bg-muted); }
-.prose .callout-title { font-family: var(--font-mono); font-size: 12px; letter-spacing: 0.3px; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
+.prose th, .prose td { border-bottom: 1px solid var(--line-soft); padding: 10px 12px; text-align: left; vertical-align: top; }
+.prose th { font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.06em; text-transform: uppercase; color: var(--meta); font-weight: 500; border-bottom-color: var(--line); }
+/* Phones: a wide table scrolls inside its own box instead of widening the page. */
+@media (max-width: 860px) {
+  .prose table { display: block; overflow-x: auto; -webkit-overflow-scrolling: touch; }
+  .prose th, .prose td { min-width: 120px; }
+}
+.prose .callout { border: 1px solid rgba(var(--accent-rgb), 0.2); border-left: 3px solid var(--accent); border-radius: 12px; padding: 16px 20px; background: var(--accent-soft); }
+.prose .callout-title { font-family: var(--font-mono); font-size: 11px; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--accent); margin-bottom: 6px; }
 .prose .callout > * + * { margin-top: 10px; }
-.prose .callout-warning, .prose .callout-caution { border-left-color: #d97706; }
+.prose .callout-warning, .prose .callout-caution { border-color: rgba(217, 119, 6, 0.25); border-left-color: #d97706; background: color-mix(in srgb, #d97706 8%, var(--bg)); }
 .prose .callout-warning .callout-title, .prose .callout-caution .callout-title { color: #d97706; }
-.prose .callout-tip { border-left-color: #16a34a; }
+.prose .callout-tip { border-color: rgba(22, 163, 74, 0.25); border-left-color: #16a34a; background: color-mix(in srgb, #16a34a 8%, var(--bg)); }
 .prose .callout-tip .callout-title { color: #16a34a; }
-.prose .footnotes { margin-top: 64px; padding-top: 24px; border-top: 1px dashed var(--line); font-size: 14px; line-height: 22px; }
-.prose .footnotes h2 { font-size: 12px; font-family: var(--font-mono); letter-spacing: 0.3px; text-transform: uppercase; color: var(--meta); margin-top: 0; }
-.prose iframe, .prose video { width: 100%; border: 1px solid var(--line-soft); }
-.toc-nav a { display: block; padding: 5px 0 5px 12px; border-left: 1px dashed var(--line); font-size: 13px; line-height: 18px; color: var(--meta); }
+.prose .footnotes { margin-top: 64px; padding-top: 24px; border-top: 1px solid var(--line-soft); font-size: 14px; line-height: 22px; }
+.prose .footnotes h2 { font-size: 11px; font-family: var(--font-mono); letter-spacing: 0.08em; text-transform: uppercase; color: var(--meta); margin-top: 0; }
+.prose iframe, .prose video { width: 100%; border: 1px solid var(--line-soft); border-radius: 12px; }
+.toc-nav a { display: block; padding: 5px 0 5px 12px; border-left: 1px solid var(--line-soft); font-size: 13px; line-height: 18px; color: var(--meta); transition: color 0.15s ease, border-color 0.15s ease; }
 .toc-nav a[data-depth="3"] { padding-left: 24px; }
-.toc-nav a:hover, .toc-nav a[aria-current="true"] { color: var(--ink); border-left-color: var(--ink); }
+.toc-nav a:hover { color: var(--ink); border-left-color: var(--line); }
+.toc-nav a[aria-current="true"] { color: var(--accent); border-left-color: var(--accent); }
 
-.mermaid-figure { margin: 0; overflow-x: auto; padding: 20px; border: 1px dashed var(--line); background: var(--bg-muted); }
+.mermaid-figure { margin: 0; overflow-x: auto; padding: 20px; border: 1px solid var(--line-soft); border-radius: 14px; background: var(--card); }
 .mermaid-figure svg { max-width: 100%; height: auto; margin: 0 auto; display: block; }
+/* Touch: the copy key is always visible, so the code starts below it. */
+@media (hover: none) and (pointer: coarse) { .prose pre { padding-top: 46px; } }

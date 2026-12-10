@@ -11,12 +11,19 @@ export default function TagsPage() {
   const tags = listTags(getDb());
   return (
     <div className="page-wide">
-      <section className="dashed-b py-12"><h1 className="h-display text-[36px] font-semibold">Tags</h1></section>
-      <ul className="grid gap-x-8 py-8 sm:grid-cols-2 md:grid-cols-3">
+      <section className="intro dashed-b">
+        <div>
+          <p className="eyebrow eyebrow--accent">{tags.length} topics</p>
+          <h1 className="intro__title intro__title--sm">Browse by <em>tag</em></h1>
+        </div>
+      </section>
+      <ul className="flex flex-wrap gap-2.5 py-8" aria-label="All tags">
         {tags.map((t) => (
-          <li key={t.tag} className="dashed-b flex items-baseline justify-between py-3">
-            <Link href={`/tag/${encodeURIComponent(t.tag)}`} className="link-hover text-[16px]">{t.tag}</Link>
-            <span className="eyebrow">{t.count}</span>
+          <li key={t.tag}>
+            <Link href={`/tag/${encodeURIComponent(t.tag)}`} className="tb tb--tertiary">
+              {t.tag}
+              <span className="tb__count" aria-hidden="true">{t.count}</span>
+            </Link>
           </li>
         ))}
       </ul>
