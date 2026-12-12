@@ -3,6 +3,7 @@ import { pageMetadata } from '@/lib/seo/metadata';
 import { notFound, permanentRedirect, redirect } from 'next/navigation';
 import { PostGrid } from '@/components/posts/post-grid';
 import { JsonLd } from '@/components/seo/json-ld';
+import { SkyHero } from '@/components/site/sky-hero';
 import { getDb } from '@/lib/db/client';
 import { TagFilters } from '@/components/posts/tag-filters';
 import { getRedirect, listPublished, listTags } from '@/lib/posts/queries';
@@ -36,16 +37,27 @@ export default async function TagPage({ params }: Params) {
   const s = getSettings(db);
   const base = siteUrl();
   return (
-    <div className="page-wide">
+    <>
       <JsonLd data={collectionPageJsonLd(`Tagged ${t}`, `${base}/tag/${encodeURIComponent(t)}`, posts, s, base)} />
-      <section className="intro">
-        <div>
-          <p className="eyebrow eyebrow--accent">Tag · {total} {total === 1 ? 'post' : 'posts'}</p>
-          <h1 className="intro__title intro__title--sm">Writing on <em>{t}</em></h1>
-        </div>
-      </section>
-      <TagFilters tags={listTags(db)} total={listPublished(db, { perPage: 1 }).total} active={t} />
-      <PostGrid posts={posts} settings={s} headingLevel="h2" />
-    </div>
+      <SkyHero
+        compact
+        chip={`Tag · ${total} ${total === 1 ? 'post' : 'posts'}`}
+        title={
+          <>
+            Writing on <em>{t}</em>
+          </>
+        }
+      />
+      <div className="page-wide list-body">
+        <TagFilters tags={listTags(db)} total={listPublished(db, { perPage: 1 }).total} active={t} />
+        <p className="results-meta">
+          <span>
+            {total} {total === 1 ? 'post' : 'posts'} tagged {t}
+          </span>
+          <span>Newest first</span>
+        </p>
+        <PostGrid posts={posts} headingLevel="h2" />
+      </div>
+    </>
   );
 }

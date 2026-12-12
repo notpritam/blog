@@ -5,6 +5,7 @@ import { CommitHistory } from '@/components/about/commit-history';
 import { ContributionGraph } from '@/components/about/contribution-graph';
 import { JsonLd } from '@/components/seo/json-ld';
 import { AccentTitle } from '@/components/site/brand';
+import { tagTone } from '@/lib/tag-tone';
 import {
   CAREER_TIMELINE,
   FLAGSHIP_PROJECTS,
@@ -74,14 +75,14 @@ export default function AboutPage() {
     : null;
 
   return (
-    <div className="page-wide">
+    <div className="page-wide about-page">
       <JsonLd data={{ '@context': 'https://schema.org', ...personJsonLd(s) }} />
 
       {/* Band 1: Intro & metadata ledger */}
-      <section className="dashed-b py-14 md:py-16">
+      <section className="about-card">
         <div className="grid gap-10 lg:grid-cols-[minmax(0,1fr)_320px] lg:gap-12">
           <div>
-            <p className="eyebrow eyebrow--accent">About · Bengaluru, India</p>
+            <p className="px-chip"><i className="px-chip__dot" aria-hidden="true" /><span>About · Bengaluru</span></p>
             <div className="mt-5 flex items-center gap-4">
               <Image
                 src={s.author_avatar}
@@ -89,11 +90,11 @@ export default function AboutPage() {
                 width={72}
                 height={72}
                 sizes="72px"
-                className="h-[72px] w-[72px] shrink-0 rounded-full border border-line-soft object-cover"
+                className="h-[72px] w-[72px] shrink-0 rounded-[22px] object-cover shadow-[0_0_0_1px_var(--line)]"
                 priority
               />
               <div>
-                <h1 className="h-display text-[34px] font-medium leading-[1.08] tracking-[-0.036em] md:text-[46px]"><AccentTitle text={s.author_name} /></h1>
+                <h1 className="h-display text-[36px] font-[650] leading-[1.02] tracking-[-0.05em] md:text-[52px]"><AccentTitle text={s.author_name} /></h1>
                 <p className="mt-1 font-mono text-[13px] text-meta">Founding software engineer at Emergent · @notpritam</p>
               </div>
             </div>
@@ -150,9 +151,9 @@ export default function AboutPage() {
             </nav>
           </div>
 
-          <aside aria-label="Profile snapshot" className="border-t border-dashed border-line pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-8">
+          <aside aria-label="Profile snapshot" className="tile self-start p-5">
             <p className="eyebrow">Snapshot</p>
-            <dl className="mt-4 divide-y divide-dashed divide-line text-[14px]">
+            <dl className="mt-4 divide-y divide-line-soft text-[14px]">
               <div className="flex items-baseline justify-between gap-4 py-3 first:pt-0">
                 <dt className="font-mono text-[11px] uppercase tracking-[0.04em] text-meta">Role</dt>
                 <dd className="text-right text-ink">Founding Engineer, Emergent</dd>
@@ -193,7 +194,7 @@ export default function AboutPage() {
       </section>
 
       {/* Band 2: GitHub details & commit history */}
-      <section id="github" className="dashed-b py-14">
+      <section id="github" className="about-card">
         <div className="flex flex-wrap items-end justify-between gap-4">
           <div>
             <p className="eyebrow">GitHub · Last 12 months</p>
@@ -215,8 +216,8 @@ export default function AboutPage() {
         </div>
 
         {/* Stat strip (valid <dl> with <dt> + <dd> only) */}
-        <dl className="mt-8 grid grid-cols-2 border-y border-dashed border-line lg:grid-cols-4">
-          <div className="border-b border-r border-dashed border-line py-5 pr-4 lg:border-b-0">
+        <dl className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-4">
+          <div className="tile p-4 md:p-5">
             <dt className="eyebrow">Contributions (12 mo)</dt>
             <dd className="h-display mt-2 text-[28px] font-semibold leading-none md:text-[32px]">
               {github.stats.total.toLocaleString()}
@@ -226,7 +227,7 @@ export default function AboutPage() {
             </dd>
           </div>
 
-          <div className="border-b border-dashed border-line py-5 pl-4 lg:border-b-0 lg:border-r lg:px-6">
+          <div className="tile p-4 md:p-5">
             <dt className="eyebrow">Active days</dt>
             <dd className="h-display mt-2 text-[28px] font-semibold leading-none md:text-[32px]">
               {github.stats.activeDays}
@@ -237,7 +238,7 @@ export default function AboutPage() {
             </dd>
           </div>
 
-          <div className="border-r border-dashed border-line py-5 pr-4 lg:px-6">
+          <div className="tile p-4 md:p-5">
             <dt className="eyebrow">Streak</dt>
             <dd className="h-display mt-2 text-[28px] font-semibold leading-none md:text-[32px]">
               {github.stats.currentStreak}d
@@ -247,7 +248,7 @@ export default function AboutPage() {
             </dd>
           </div>
 
-          <div className="py-5 pl-4 lg:pl-6">
+          <div className="tile p-4 md:p-5">
             <dt className="eyebrow">Public footprint</dt>
             <dd className="h-display mt-2 text-[28px] font-semibold leading-none md:text-[32px]">
               {github.publicRepos}
@@ -274,7 +275,7 @@ export default function AboutPage() {
         )}
 
         {/* Recent public commits + active public repositories */}
-        <div className="mt-10 grid gap-10 border-t border-dashed border-line pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
+        <div className="mt-10 grid gap-10 border-t border-line-soft pt-10 lg:grid-cols-[1.15fr_1fr] lg:gap-12">
           <div>
             <p className="eyebrow">Recent public commits</p>
             <p className="mt-2 text-[14px] leading-[22px] text-text-soft">
@@ -283,12 +284,12 @@ export default function AboutPage() {
             <CommitHistory commits={github.commits} />
           </div>
 
-          <div className="border-t border-dashed border-line pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+          <div className="border-t border-line-soft pt-8 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
             <p className="eyebrow">Active public repositories</p>
             <p className="mt-2 text-[14px] leading-[22px] text-text-soft">
               Recently updated original repositories on GitHub.
             </p>
-            <ul className="mt-5 divide-y divide-dashed divide-line">
+            <ul className="mt-5 divide-y divide-line-soft">
               {github.repos.map((repo) => (
                 <li key={repo.name} className="py-3.5 first:pt-0">
                   <div className="flex items-baseline justify-between gap-3">
@@ -317,7 +318,7 @@ export default function AboutPage() {
       </section>
 
       {/* Band 3: Office work — Emergent & Career */}
-      <section id="office-work" className="dashed-b py-14">
+      <section id="office-work" className="about-card">
         <p className="eyebrow">Office work · Day job</p>
         <div className="mt-3 flex flex-wrap items-baseline justify-between gap-4">
           <h2 className="h-display text-[28px] font-semibold leading-[1.2] md:text-[32px]">
@@ -329,16 +330,11 @@ export default function AboutPage() {
           Joined at the seed stage and own product surfaces across the web app, mobile app, and internal shipping tools — building the interfaces people use to create software and the systems that help the team move fast.
         </p>
 
-        <div className="mt-9 grid border-t border-dashed border-line md:grid-cols-2">
-          {OFFICE_HIGHLIGHTS.map((item, idx) => (
-            <div
-              key={item.title}
-              className={`border-b border-dashed border-line py-6 ${
-                idx % 2 === 0 ? 'md:border-r md:pr-8' : 'md:pl-8'
-              }`}
-            >
-              <p className="eyebrow text-accent">{item.tag}</p>
-              <h3 className="h-display mt-2 text-[20px] font-medium leading-[1.3]">{item.title}</h3>
+        <div className="mt-8 grid gap-3 md:grid-cols-2">
+          {OFFICE_HIGHLIGHTS.map((item) => (
+            <div key={item.title} className="tile tile--lift p-5 md:p-6">
+              <p className={`topic topic--${tagTone(item.tag)}`}>{item.tag}</p>
+              <h3 className="h-display mt-3 text-[20px] font-semibold leading-[1.25]">{item.title}</h3>
               <p className="mt-2.5 text-[15px] leading-[24px] text-text-soft">{item.summary}</p>
               {item.href && item.linkLabel && (
                 <p className="mt-3 text-[14px]">
@@ -357,7 +353,7 @@ export default function AboutPage() {
         {/* Career timeline */}
         <div className="mt-10">
           <p className="eyebrow">Experience &amp; education</p>
-          <ol className="mt-4 divide-y divide-dashed divide-line">
+          <ol className="mt-4 divide-y divide-line-soft">
             {CAREER_TIMELINE.map((entry) => (
               <li
                 key={`${entry.org}-${entry.role}`}
@@ -390,7 +386,7 @@ export default function AboutPage() {
       </section>
 
       {/* Band 4: Project work — Flagship products & open source */}
-      <section id="projects" className="dashed-b py-14">
+      <section id="projects" className="about-card">
         <p className="eyebrow">Project work · Products</p>
         <h2 className="h-display mt-3 text-[28px] font-semibold leading-[1.2] md:text-[32px]">
           Things I build outside the office
@@ -399,19 +395,12 @@ export default function AboutPage() {
           Products and systems I design, build, and run independently — mostly developer tools, browser extensions, component libraries, and workflows built around coding agents.
         </p>
 
-        <div className="mt-9 grid border-t border-dashed border-line md:grid-cols-2">
-          {FLAGSHIP_PROJECTS.map((project, idx) => (
-            <article
-              key={project.name}
-              className={`flex flex-col border-b border-dashed border-line py-7 ${
-                idx % 2 === 0 ? 'md:border-r md:pr-8' : 'md:pl-8'
-              }`}
-            >
+        <div className="mt-8 grid gap-3 md:grid-cols-2">
+          {FLAGSHIP_PROJECTS.map((project) => (
+            <article key={project.name} className="tile tile--lift flex flex-col p-5 md:p-6">
               <div className="flex items-baseline justify-between gap-3">
                 <h3 className="h-display text-[22px] font-semibold leading-[1.25]">{project.name}</h3>
-                <span className="shrink-0 font-mono text-[11px] uppercase tracking-[0.04em] text-accent">
-                  {project.status}
-                </span>
+                <span className="pill shrink-0">{project.status}</span>
               </div>
               <p className="mt-2 text-[15px] font-medium leading-[23px] text-ink">{project.tagline}</p>
               <p className="mt-2.5 text-[15px] leading-[24px] text-text-soft">{project.summary}</p>
@@ -463,14 +452,9 @@ export default function AboutPage() {
             </Link>
           </div>
 
-          <ul className="mt-6 grid border-t border-dashed border-line md:grid-cols-2">
-            {OPEN_SOURCE_PROJECTS.map((item, idx) => (
-              <li
-                key={item.name}
-                className={`border-b border-dashed border-line py-5 ${
-                  idx % 2 === 0 ? 'md:border-r md:pr-8' : 'md:pl-8'
-                }`}
-              >
+          <ul className="mt-6 grid gap-3 md:grid-cols-2">
+            {OPEN_SOURCE_PROJECTS.map((item) => (
+              <li key={item.name} className="tile p-5">
                 <div className="flex items-baseline justify-between gap-3">
                   <a
                     href={item.href}
@@ -510,12 +494,12 @@ export default function AboutPage() {
       </section>
 
       {/* Band 5: Stack & Recent Writing */}
-      <section id="writing" className="py-14">
+      <section id="writing" className="about-card">
         <div className="grid gap-12 lg:grid-cols-[1fr_1.15fr]">
           <div>
             <p className="eyebrow">Stack &amp; craft</p>
             <h2 className="h-display mt-3 text-[24px] font-semibold leading-[1.2]">What I work with</h2>
-            <dl className="mt-6 divide-y divide-dashed divide-line">
+            <dl className="mt-6 divide-y divide-line-soft">
               {STACK_GROUPS.map((group) => (
                 <div key={group.label} className="grid gap-1 py-3.5 first:pt-0 sm:grid-cols-[150px_minmax(0,1fr)] sm:gap-4">
                   <dt className="font-mono text-[12px] uppercase tracking-[0.03em] text-meta">{group.label}</dt>
@@ -525,7 +509,7 @@ export default function AboutPage() {
             </dl>
           </div>
 
-          <div className="border-t border-dashed border-line pt-10 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
+          <div className="border-t border-line-soft pt-10 lg:border-t-0 lg:border-l lg:pt-0 lg:pl-10">
             <div className="flex items-baseline justify-between gap-3">
               <div>
                 <p className="eyebrow">Writing</p>
@@ -540,7 +524,7 @@ export default function AboutPage() {
             </div>
 
             {published.posts.length > 0 ? (
-              <ol className="mt-6 divide-y divide-dashed divide-line">
+              <ol className="mt-6 divide-y divide-line-soft">
                 {published.posts.map((post) => (
                   <li key={post.id} className="py-4 first:pt-0">
                     <time dateTime={post.publishedAt} className="eyebrow block">

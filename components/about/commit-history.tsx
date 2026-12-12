@@ -32,16 +32,12 @@ export function CommitHistory({ commits }: { commits: GithubCommit[] }) {
   return (
     <div>
       {repoNames.length > 1 && (
-        <div className="mt-4 flex flex-wrap gap-1.5" role="group" aria-label="Filter commits by repository">
+        <div className="mt-4 flex flex-wrap gap-2" role="group" aria-label="Filter commits by repository">
           <button
             type="button"
             onClick={() => setSelectedRepo('all')}
             aria-pressed={selectedRepo === 'all'}
-            className={`border px-2.5 py-1 font-mono text-[11px] transition-colors ${
-              selectedRepo === 'all'
-                ? 'border-ink bg-ink text-bg'
-                : 'border-line-soft text-meta hover:border-line hover:text-ink'
-            }`}
+            className={`tb tb--sm ${selectedRepo === 'all' ? 'tb--primary' : 'tb--tertiary'}`}
           >
             All ({commits.length})
           </button>
@@ -51,11 +47,7 @@ export function CommitHistory({ commits }: { commits: GithubCommit[] }) {
               type="button"
               onClick={() => setSelectedRepo(repo)}
               aria-pressed={selectedRepo === repo}
-              className={`border px-2.5 py-1 font-mono text-[11px] transition-colors ${
-                selectedRepo === repo
-                  ? 'border-ink bg-ink text-bg'
-                  : 'border-line-soft text-meta hover:border-line hover:text-ink'
-              }`}
+              className={`tb tb--sm ${selectedRepo === repo ? 'tb--primary' : 'tb--tertiary'}`}
             >
               {repo}
             </button>
@@ -63,7 +55,7 @@ export function CommitHistory({ commits }: { commits: GithubCommit[] }) {
         </div>
       )}
 
-      <ol className="mt-5 divide-y divide-dashed divide-line">
+      <ol className="mt-5 divide-y divide-line-soft">
         {visible.map((commit) => (
           <li key={`${commit.repo}-${commit.sha}`} className="py-3 first:pt-0">
             <div className="flex items-start justify-between gap-3">
@@ -87,7 +79,7 @@ export function CommitHistory({ commits }: { commits: GithubCommit[] }) {
                 href={commit.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="link-hover bg-bg-muted px-1.5 py-0.5 text-[11px] text-text"
+                className="link-hover rounded-[6px] bg-bg-muted px-1.5 py-0.5 text-[11px] text-text"
               >
                 {commit.sha}
               </a>

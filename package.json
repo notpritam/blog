@@ -22,6 +22,7 @@
     "import:hashnode": "tsx scripts/import-hashnode.ts",
     "rerender": "tsx scripts/rerender.ts",
     "refresh:github": "tsx scripts/refresh-github.ts",
+    "pixel:art": "tsx scripts/pixel-art.ts",
     "verify": "npm run typecheck && npm test && npm run build && npm run test:e2e",
     "cli": "tsx scripts/cli.ts",
     "indexnow": "tsx scripts/indexnow-submit.ts",

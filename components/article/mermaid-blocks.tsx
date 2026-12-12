@@ -19,8 +19,8 @@ export function MermaidBlocks() {
       const dark = document.documentElement.dataset.theme === 'dark';
       // Diagrams take the page palette: bone or night surfaces, ultramarine strokes.
       const themeVariables = dark
-        ? { darkMode: true, background: '#14161d', primaryColor: '#151936', primaryTextColor: '#f4f3ee', primaryBorderColor: '#7c8aff', lineColor: '#9b9da8', secondaryColor: '#181b23', tertiaryColor: '#111319', textColor: '#e0e0db' }
-        : { background: '#ffffff', primaryColor: '#eceeff', primaryTextColor: '#0d0e12', primaryBorderColor: '#2b3cf7', lineColor: '#62646e', secondaryColor: '#f6f5f0', tertiaryColor: '#ffffff', textColor: '#2a2c35' };
+        ? { darkMode: true, background: '#171a2b', primaryColor: '#1d2148', primaryTextColor: '#ffffff', primaryBorderColor: '#7d8bff', lineColor: '#a3a8c4', secondaryColor: '#2a2660', tertiaryColor: '#121524', textColor: '#dfe2f2' }
+        : { background: '#ffffff', primaryColor: '#e4e8fd', primaryTextColor: '#141416', primaryBorderColor: '#4b50e6', lineColor: '#5a5a64', secondaryColor: '#e6e0ff', tertiaryColor: '#fafaf8', textColor: '#2b2b33' };
       mermaid.initialize({ startOnLoad: false, theme: 'base', themeVariables, securityLevel: 'strict', fontFamily: 'var(--font-sans)' });
       for (const [i, code] of codes.entries()) {
         const pre = code.closest('pre');

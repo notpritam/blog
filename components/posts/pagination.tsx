@@ -8,7 +8,7 @@ export function Pagination({ page, pages, basePath = '/page' }: { page: number; 
   return (
     <nav aria-label="Pagination" className="pagination">
       <span>{newer && <Link href={newer} className="tb tb--tertiary" rel="prev"><ArrowLeft size={13} className="tb__arrow tb__arrow--back" /> Newer posts</Link>}</span>
-      <span className="eyebrow">Page {page} of {pages}</span>
+      <span className="pagination__at">Page {page} of {pages}</span>
       <span>{older && <Link href={older} className="tb tb--tertiary" rel="next">Older posts <ArrowRight size={13} className="tb__arrow" /></Link>}</span>
     </nav>
   );

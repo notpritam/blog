@@ -38,10 +38,10 @@ function rgb(hex: string): string {
   return `${n >> 16},${(n >> 8) & 255},${n & 255}`;
 }
 
-const NIGHT = '#090a0e';
-const LIFT = '#93a0ff';
+const NIGHT = '#0e101c';
+const LIFT = '#98a3ff';
 
-/** The same night card as notpritam.in/og: the ¬P mark, an ultramarine glow, the title in Geist. */
+/** The night card: the ¬P mark on the night page colour, an ultramarine glow, the title in Geist. */
 export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }> }) {
   const { slug: raw } = await ctx.params;
   const slug = raw.replace(/\.png$/, '');
@@ -59,12 +59,12 @@ export async function GET(_req: Request, ctx: { params: Promise<{ slug: string }
 
   return new ImageResponse(
     (
-      <div style={{ width: 1200, height: 630, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: NIGHT, backgroundImage: `radial-gradient(900px 520px at 88% 0%, rgba(${glow},0.46), rgba(9,10,14,0) 70%)`, color: '#ffffff', padding: '60px 72px', fontFamily: 'Geist' }}>
+      <div style={{ width: 1200, height: 630, display: 'flex', flexDirection: 'column', justifyContent: 'space-between', background: NIGHT, backgroundImage: `radial-gradient(900px 520px at 88% 0%, rgba(${glow},0.46), rgba(14,16,28,0) 70%)`, color: '#ffffff', padding: '60px 72px', fontFamily: 'Geist' }}>
         <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', fontFamily: 'GeistMono', fontSize: 19, letterSpacing: '0.12em', color: 'rgba(255,255,255,0.6)', textTransform: 'uppercase' }}>
           <div style={{ display: 'flex', alignItems: 'center', gap: 16 }}>
             <svg viewBox="0 0 32 32" width="44" height="44">
               <rect x="6" y="5" width="5.5" height="22" rx="1.4" fill="#ffffff" />
-              <path d="M14 5H23.2A3.3 3.3 0 0 1 26.5 8.3V20H21V10.5H14Z" fill="#6b79ff" />
+              <path d="M14 5H23.2A3.3 3.3 0 0 1 26.5 8.3V20H21V10.5H14Z" fill="#8f97ff" />
             </svg>
             <span>{host}</span>
           </div>

@@ -163,7 +163,7 @@ export function ContributionGraph({ from, levels, countsCsv, total }: Contributi
       </div>
 
       <div
-        className="overflow-x-auto rounded-[14px] border border-line-soft bg-card px-4 py-4"
+        className="overflow-x-auto rounded-[16px] bg-soft px-4 py-4 shadow-[inset_0_0_0_1px_var(--line-soft)]"
         onMouseLeave={() => setActiveIndex(null)}
       >
         <svg

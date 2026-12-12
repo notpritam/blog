@@ -9,7 +9,7 @@ export function portfolioLinks(s: Pick<Settings, 'author_url'>) {
   return {
     home,
     host: new URL(home).host.replace(/^www\./, ''),
-    work: `${home}/#projects`,
+    work: `${home}/#work`,
     plugins: `${home}/plugins`,
   };
 }

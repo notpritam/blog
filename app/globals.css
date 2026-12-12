@@ -1,56 +1,97 @@
 @import "tailwindcss";
+@import "./pixel-art.css";
 
 /*
- * Ultramarine & Bone: the notpritam.in design system, shared with the portfolio
- * (portfolio-v2 app/editorial/system.css). Bone paper, ink, one ultramarine accent,
- * Geist + Instrument Serif italic + Geist Mono, and the tactile button recipes.
+ * Pixel World, day and night: the notpritam.in design system (portfolio app/pixel/css). A white page by day and an
+ * indigo-charcoal one by night, ink, one ultramarine accent, soft pastel chips, the tactile button recipes, Geist with
+ * Geist Mono labels and Silkscreen for pixel-type chips, and dithered pixel scenery (lib/pixel/scenes.ts).
  */
 :root {
-  /* Paper & ink */
-  --bg: #f6f5f0;
-  --bg-muted: #eeede6;
+  /* Page & ink */
+  --bg: #ffffff;
+  --bg-muted: #f5f4f0;
+  --soft: #fafaf8;
   --card: #ffffff;
-  --ink: #0d0e12;
-  --text: #2a2c35;
-  --text-soft: #474954;
-  --meta: #62646e;
-  --faint: #9a9ca6;
-  --line: #d2d1c8;
-  --line-soft: #e2e1d9;
+  --foot: #fafaf8;
+  --ink: #141416;
+  --text: #2b2b33;
+  --text-soft: #4a4a55;
+  --meta: #5a5a64;
+  --faint: #6b6b76;
+  --line: rgba(20, 20, 22, 0.16);
+  --line-soft: rgba(20, 20, 22, 0.09);
 
-  /* Ultramarine: the one accent. Soft and tint are its duotone partners. */
+  /* Ultramarine: the one accent. Soft and tint are its pastel partners; --mark is the brand mark's ¬. */
   --accent: #2b3cf7;
   --accent-hi: #5b69ff;
   --accent-ink: #ffffff;
-  --accent-soft: #eceeff;
-  --accent-tint: #c9cfff;
+  --accent-soft: #e4e8fd;
+  --accent-tint: #cfc4ff;
   --accent-rgb: 43, 60, 247;
+  --mark: #4b50e6;
 
-  --code-bg: #ffffff;
-  --code-border: #e2e1d9;
-  --inline-code-bg: #eceae2;
+  /* Pastel chips: a surface and the ink that reads on it */
+  --mint: #d1fae5;
+  --mint-ink: #065f46;
+  --peach: #ffe6d6;
+  --peach-ink: #9a3412;
+  --violet: #e6e0ff;
+  --violet-ink: #3730a3;
+  --peri: #e4e8fd;
+  --peri-ink: #3239c9;
+  --green: #2f9e5b;
+
+  --code-bg: #fafaf8;
+  --code-border: rgba(20, 20, 22, 0.09);
+  --inline-code-bg: #f1f0ec;
 
   /* GitHub heatmap, in ultramarine */
-  --heat-0: #e4e3db;
-  --heat-1: #c9cfff;
+  --heat-0: #ececf0;
+  --heat-1: #cfd5ff;
   --heat-2: #96a2ff;
   --heat-3: #5564ff;
   --heat-4: #2231dc;
 
-  /* Quiet surfaces: hover washes, the nav well, the header glass */
-  --quiet-hover: rgba(13, 14, 18, 0.055);
-  --quiet-press: rgba(13, 14, 18, 0.1);
+  /* Quiet surfaces: hover washes, the nav well, the frosted glass, a card's lift and light */
+  --quiet-hover: rgba(20, 20, 22, 0.05);
+  --quiet-press: rgba(20, 20, 22, 0.1);
   --well: rgba(13, 14, 18, 0.04);
   --well-ring: rgba(13, 14, 18, 0.05);
-  --card-lift: 0 20px 44px rgba(13, 14, 18, 0.07);
+  --glass-shadow: 0 14px 34px -22px rgba(20, 20, 60, 0.45);
+  --card-shadow: rgba(38, 42, 130, 0.4);
+  --sheen: rgba(255, 255, 255, 0.62);
+  --edge-hot: #4b50e6;
+  --edge: rgba(75, 80, 230, 0.26);
+  --chip-lit: rgba(255, 255, 255, 0.6);
+
+  /* Scenery: which tiles the sky and the meadow use, and what hangs in the sky */
+  --sky-img: var(--px-sky-day);
+  --stars-img: none;
+  --horizon-img: var(--px-horizon-day);
+  --meadow-img: var(--px-meadow-day);
+  --sky-fallback: linear-gradient(#ffffff 6%, #e2e9ff 30%, #d9e4ff 52%, #ffe2d3 78%, #ffd0ba);
+  --sun-on: 1;
+  --moon-on: 0;
+  --cloud-img: var(--px-cloud-day);
+  --on-sky: #4a4a57;
+  --spark-1: #a9bcff;
+  --spark-2: #ffb3cf;
+  --spark-3: #ffd98a;
+  /* One art pixel on screen. The stars keep this size even where a shorter band draws its sky smaller, so their
+     clear space stays lined up with the words. */
+  --cell: 6px;
+  --star-cell: var(--cell);
 
   /* Tactile button recipes (after Emergent DC): a lit top edge, a crisp hairline, a layered drop. */
+  --tb-primary-ink: #ffffff;
   --tb-primary-bg: linear-gradient(180deg, #1d1f27 0%, #07080b 100%);
   --tb-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.28), inset 0 -1px 0 rgba(255, 255, 255, 0.08),
     0 0 0 0.5px #000, 0 2px 6px -1px rgba(0, 0, 0, 0.25), 0 6px 16px -4px rgba(0, 0, 0, 0.18);
+  --tb-primary-hover: brightness(1.22);
   --tb-primary-pressed-bg: #07080b;
   --tb-primary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(255, 255, 255, 0.06),
     0 0 0 0.5px #000;
+  --tb-primary-count: rgba(255, 255, 255, 0.16);
 
   --tb-brand-bg: linear-gradient(180deg, #5564ff 0%, #2b3cf7 55%, #2231dc 100%);
   --tb-brand-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.3), inset 0 -1px 0 rgba(255, 255, 255, 0.12),
@@ -58,6 +99,7 @@
   --tb-brand-pressed-bg: #2231dc;
   --tb-brand-pressed-shadow: inset 0 1px 2px rgba(8, 14, 90, 0.55), 0 0 0 0.5px #101a8f;
 
+  --tb-tertiary-ink: #0d0e12;
   --tb-tertiary-bg: linear-gradient(180deg, #ffffff 0%, #f4f4f1 100%);
   --tb-tertiary-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(0, 0, 0, 0.22), 0 1px 0 rgba(0, 0, 0, 0.12),
     0 2px 6px -1px rgba(0, 0, 0, 0.1), 0 6px 16px -4px rgba(0, 0, 0, 0.08);
@@ -68,6 +110,8 @@
   --tb-outline-shadow: inset 0 0 0 1px var(--line);
   --tb-transition: filter 0.15s ease, translate 0.1s ease, box-shadow 0.15s ease, background-color 0.15s ease,
     color 0.15s ease;
+  --nav-here-bg: var(--tb-tertiary-bg);
+  --nav-here-shadow: var(--tb-tertiary-shadow);
 
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 
@@ -76,127 +120,190 @@
   --font-serif: var(--font-instrument-serif), "Instrument Serif", "Iowan Old Style", Georgia, serif;
   --font-mono: var(--font-geist-mono), ui-monospace, "SF Mono", Menlo, monospace;
   --font-code: var(--font-jetbrains-mono), var(--font-mono);
+  /* Silkscreen is only crisp at 8px and 16px. */
+  --pixel: var(--font-pixel), var(--font-geist-mono), ui-monospace, monospace;
 
   --page: 930px;
-  --page-wide: 1280px;
-  --gutter: clamp(18px, 4vw, 56px);
+  --page-wide: 1160px;
+  --gutter: clamp(16px, 4vw, 40px);
   --measure: 715px;
   --rail: 230px;
-  --header-h: 68px;
+  /* The floating header: 12px above it, a 56px bar, 12px below. */
+  --header-h: 80px;
+  --r: 24px;
+  --r-sm: 16px;
   color-scheme: light;
 }
 
-/* Night. `.on-night` gives the same tokens to a dark surface on a light page (the footer). */
-[data-theme="dark"],
-.on-night {
-  --bg: #090a0e;
-  --bg-muted: #111319;
-  --card: #14161d;
-  --ink: #f4f3ee;
-  --text: #e0e0db;
-  --text-soft: #bbbcc4;
-  --meta: #9b9da8;
-  --faint: #6c6e7a;
-  --line: #2c2f3a;
-  --line-soft: #1e2029;
-
-  --accent: #7c8aff;
-  --accent-hi: #93a0ff;
-  --accent-ink: #090a0e;
-  --accent-soft: #151936;
-  --accent-tint: #2a3180;
-  --accent-rgb: 124, 138, 255;
-
-  --code-bg: #0f1116;
-  --code-border: #262933;
-  --inline-code-bg: #1a1c25;
-
-  --heat-0: #181b23;
+/* Night. */
+[data-theme="dark"] {
+  --bg: #0e101c;
+  --bg-muted: #141727;
+  --soft: #121524;
+  --card: #171a2b;
+  --foot: #0a0c15;
+  --ink: #ffffff;
+  --text: #dfe2f2;
+  --text-soft: #b8bdd6;
+  --meta: #a3a8c4;
+  --faint: #8489a8;
+  --line: rgba(255, 255, 255, 0.16);
+  --line-soft: rgba(255, 255, 255, 0.1);
+  --accent: #7d8bff;
+  --accent-hi: #98a3ff;
+  --accent-ink: #0e101c;
+  --accent-soft: #1d2148;
+  --accent-tint: #2a2752;
+  --accent-rgb: 125, 139, 255;
+  --mark: #8f97ff;
+  --mint: #0f3b2e;
+  --mint-ink: #a7f3d0;
+  --peach: #3b2417;
+  --peach-ink: #fdba8c;
+  --violet: #2a2660;
+  --violet-ink: #c7c2ff;
+  --peri: #1d2148;
+  --peri-ink: #aab3ff;
+  --green: #4cc783;
+  --code-bg: #121524;
+  --code-border: rgba(255, 255, 255, 0.1);
+  --inline-code-bg: #1e2238;
+  --heat-0: #1b1e30;
   --heat-1: #232c7a;
   --heat-2: #3340c4;
   --heat-3: #5665ff;
-  --heat-4: #93a0ff;
-
+  --heat-4: #98a3ff;
   --quiet-hover: rgba(255, 255, 255, 0.07);
   --quiet-press: rgba(255, 255, 255, 0.12);
   --well: rgba(255, 255, 255, 0.06);
   --well-ring: rgba(255, 255, 255, 0.07);
-  --card-lift: 0 20px 44px rgba(0, 0, 0, 0.5);
-
-  --tb-primary-bg: linear-gradient(180deg, #2a2d38 0%, #15171e 100%);
-  --tb-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-    0 0 0 0.5px rgba(255, 255, 255, 0.22), 0 2px 6px -1px rgba(0, 0, 0, 0.5), 0 6px 16px -4px rgba(0, 0, 0, 0.4);
-  --tb-primary-pressed-bg: #111319;
-  --tb-primary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.18);
-
-  --tb-tertiary-bg: linear-gradient(180deg, #23262f 0%, #181b23 100%);
-  --tb-tertiary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 0.5px rgba(255, 255, 255, 0.17),
-    0 1px 0 rgba(0, 0, 0, 0.5), 0 2px 6px -1px rgba(0, 0, 0, 0.45), 0 6px 16px -4px rgba(0, 0, 0, 0.35);
+  --glass-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.9);
+  --card-shadow: rgba(0, 0, 0, 0.75);
+  --sheen: rgba(160, 168, 255, 0.14);
+  --edge-hot: #aab1ff;
+  --edge: rgba(143, 151, 255, 0.3);
+  --chip-lit: rgba(255, 255, 255, 0.08);
+  --sky-img: var(--px-sky-night);
+  --stars-img: var(--px-stars);
+  --horizon-img: var(--px-horizon-night);
+  --meadow-img: var(--px-meadow-night);
+  --sky-fallback: linear-gradient(#0e101c 6%, #0b0f2b 30%, #171d4a 62%, #293068);
+  --sun-on: 0;
+  --moon-on: 1;
+  --cloud-img: var(--px-cloud-night);
+  --on-sky: #c9cbe0;
+  --spark-1: #cfd6ff;
+  --spark-2: #f4eed2;
+  --spark-3: #8f97ff;
+  --tb-primary-ink: #0d0e12;
+  --tb-primary-bg: linear-gradient(180deg, #ffffff 0%, #e9e9f2 100%);
+  --tb-primary-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(255, 255, 255, 0.5), 0 2px 6px -1px rgba(0, 0, 0, 0.5), 0 6px 16px -4px rgba(0, 0, 0, 0.4);
+  --tb-primary-hover: brightness(0.94);
+  --tb-primary-pressed-bg: #dcdce6;
+  --tb-primary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 0 0 0.5px rgba(255, 255, 255, 0.5);
+  --tb-primary-count: rgba(13, 14, 18, 0.1);
+  --tb-tertiary-ink: #f3f3f0;
+  --tb-tertiary-bg: linear-gradient(180deg, #2c3040 0%, #1c1f2b 100%);
+  --tb-tertiary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 2px 6px -1px rgba(0, 0, 0, 0.5), 0 6px 16px -4px rgba(0, 0, 0, 0.4);
   --tb-tertiary-hover: brightness(1.16);
-  --tb-tertiary-pressed-bg: #14161d;
+  --tb-tertiary-pressed-bg: #1a1d28;
   --tb-tertiary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
-
+  --tb-outline-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+  --nav-here-bg: linear-gradient(180deg, #343849 0%, #222634 100%);
+  --nav-here-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 0 0.5px rgba(255, 255, 255, 0.26);
   color-scheme: dark;
 }
 
-/* The theme-init script in app/layout.tsx sets data-theme explicitly before paint,
-   so this media query only matters when JS is unavailable — it duplicates the
-   [data-theme="dark"] tokens so a no-JS visitor with a dark OS preference still
-   gets a dark page instead of the light default. */
+/* The theme-init script in app/layout.tsx sets data-theme explicitly before paint, so this media query only matters
+   when JS is unavailable: it repeats the night tokens so a no-JS visitor with a dark OS preference still gets night. */
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
-    --bg: #090a0e;
-    --bg-muted: #111319;
-    --card: #14161d;
-    --ink: #f4f3ee;
-    --text: #e0e0db;
-    --text-soft: #bbbcc4;
-    --meta: #9b9da8;
-    --faint: #6c6e7a;
-    --line: #2c2f3a;
-    --line-soft: #1e2029;
-    --accent: #7c8aff;
-    --accent-hi: #93a0ff;
-    --accent-ink: #090a0e;
-    --accent-soft: #151936;
-    --accent-tint: #2a3180;
-    --accent-rgb: 124, 138, 255;
-    --code-bg: #0f1116;
-    --code-border: #262933;
-    --inline-code-bg: #1a1c25;
-    --heat-0: #181b23;
+    --bg: #0e101c;
+    --bg-muted: #141727;
+    --soft: #121524;
+    --card: #171a2b;
+    --foot: #0a0c15;
+    --ink: #ffffff;
+    --text: #dfe2f2;
+    --text-soft: #b8bdd6;
+    --meta: #a3a8c4;
+    --faint: #8489a8;
+    --line: rgba(255, 255, 255, 0.16);
+    --line-soft: rgba(255, 255, 255, 0.1);
+    --accent: #7d8bff;
+    --accent-hi: #98a3ff;
+    --accent-ink: #0e101c;
+    --accent-soft: #1d2148;
+    --accent-tint: #2a2752;
+    --accent-rgb: 125, 139, 255;
+    --mark: #8f97ff;
+    --mint: #0f3b2e;
+    --mint-ink: #a7f3d0;
+    --peach: #3b2417;
+    --peach-ink: #fdba8c;
+    --violet: #2a2660;
+    --violet-ink: #c7c2ff;
+    --peri: #1d2148;
+    --peri-ink: #aab3ff;
+    --green: #4cc783;
+    --code-bg: #121524;
+    --code-border: rgba(255, 255, 255, 0.1);
+    --inline-code-bg: #1e2238;
+    --heat-0: #1b1e30;
     --heat-1: #232c7a;
     --heat-2: #3340c4;
     --heat-3: #5665ff;
-    --heat-4: #93a0ff;
+    --heat-4: #98a3ff;
     --quiet-hover: rgba(255, 255, 255, 0.07);
     --quiet-press: rgba(255, 255, 255, 0.12);
     --well: rgba(255, 255, 255, 0.06);
     --well-ring: rgba(255, 255, 255, 0.07);
-    --card-lift: 0 20px 44px rgba(0, 0, 0, 0.5);
-    --tb-primary-bg: linear-gradient(180deg, #2a2d38 0%, #15171e 100%);
-    --tb-primary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), inset 0 -1px 0 rgba(255, 255, 255, 0.06),
-      0 0 0 0.5px rgba(255, 255, 255, 0.22), 0 2px 6px -1px rgba(0, 0, 0, 0.5), 0 6px 16px -4px rgba(0, 0, 0, 0.4);
-    --tb-primary-pressed-bg: #111319;
-    --tb-primary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.6), 0 0 0 0.5px rgba(255, 255, 255, 0.18);
-    --tb-tertiary-bg: linear-gradient(180deg, #23262f 0%, #181b23 100%);
-    --tb-tertiary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.1), 0 0 0 0.5px rgba(255, 255, 255, 0.17),
-      0 1px 0 rgba(0, 0, 0, 0.5), 0 2px 6px -1px rgba(0, 0, 0, 0.45), 0 6px 16px -4px rgba(0, 0, 0, 0.35);
+    --glass-shadow: 0 14px 34px -22px rgba(0, 0, 0, 0.9);
+    --card-shadow: rgba(0, 0, 0, 0.75);
+    --sheen: rgba(160, 168, 255, 0.14);
+    --edge-hot: #aab1ff;
+    --edge: rgba(143, 151, 255, 0.3);
+    --chip-lit: rgba(255, 255, 255, 0.08);
+    --sky-img: var(--px-sky-night);
+    --stars-img: var(--px-stars);
+    --horizon-img: var(--px-horizon-night);
+    --meadow-img: var(--px-meadow-night);
+    --sky-fallback: linear-gradient(#0e101c 6%, #0b0f2b 30%, #171d4a 62%, #293068);
+    --sun-on: 0;
+    --moon-on: 1;
+    --cloud-img: var(--px-cloud-night);
+    --on-sky: #c9cbe0;
+    --spark-1: #cfd6ff;
+    --spark-2: #f4eed2;
+    --spark-3: #8f97ff;
+    --tb-primary-ink: #0d0e12;
+    --tb-primary-bg: linear-gradient(180deg, #ffffff 0%, #e9e9f2 100%);
+    --tb-primary-shadow: inset 0 1px 0 #fff, 0 0 0 0.5px rgba(255, 255, 255, 0.5), 0 2px 6px -1px rgba(0, 0, 0, 0.5), 0 6px 16px -4px rgba(0, 0, 0, 0.4);
+    --tb-primary-hover: brightness(0.94);
+    --tb-primary-pressed-bg: #dcdce6;
+    --tb-primary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.25), 0 0 0 0.5px rgba(255, 255, 255, 0.5);
+    --tb-primary-count: rgba(13, 14, 18, 0.1);
+    --tb-tertiary-ink: #f3f3f0;
+    --tb-tertiary-bg: linear-gradient(180deg, #2c3040 0%, #1c1f2b 100%);
+    --tb-tertiary-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.16), 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 2px 6px -1px rgba(0, 0, 0, 0.5), 0 6px 16px -4px rgba(0, 0, 0, 0.4);
     --tb-tertiary-hover: brightness(1.16);
-    --tb-tertiary-pressed-bg: #14161d;
+    --tb-tertiary-pressed-bg: #1a1d28;
     --tb-tertiary-pressed-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 0 0 0.5px rgba(255, 255, 255, 0.14);
+    --tb-outline-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    --nav-here-bg: linear-gradient(180deg, #343849 0%, #222634 100%);
+    --nav-here-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.2), 0 0 0 0.5px rgba(255, 255, 255, 0.26);
     color-scheme: dark;
   }
 }
 
-/* Phones: the header scrolls away (see .np-header), so nothing needs to clear it. */
-@media (max-width: 860px) {
-  :root { --header-h: 0px; }
+@media (max-width: 760px) {
+  :root { --cell: 5px; }
 }
 
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-muted: var(--bg-muted);
+  --color-soft: var(--soft);
   --color-card: var(--card);
   --color-ink: var(--ink);
   --color-text: var(--text);
@@ -214,7 +321,7 @@
 }
 
 @layer base {
-  html { scroll-padding-top: calc(var(--header-h) + 24px); }
+  html { scroll-padding-top: calc(var(--header-h) + 16px); }
   @media (prefers-reduced-motion: no-preference) {
     html { scroll-behavior: smooth; }
   }
@@ -225,6 +332,8 @@
   :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 4px; }
   ::selection { background: rgba(var(--accent-rgb), 0.2); }
   h1, h2, h3, h4, p { margin: 0; }
+  /* The header floats over the page, so every page starts below it. The sky banner pulls itself back up under it. */
+  main { padding-top: var(--header-h); }
 }
 
 /* Layered so Tailwind utilities on the same element (py-14, px-0, …) win. */
@@ -233,19 +342,22 @@
   .page-wide { max-width: calc(var(--page-wide) + 2 * var(--gutter)); margin: 0 auto; padding: 0 var(--gutter); }
   .eyebrow { font-family: var(--font-mono); font-size: 11px; line-height: 1.4; font-weight: 500; letter-spacing: 0.08em; text-transform: uppercase; color: var(--meta); }
   .eyebrow--accent { color: var(--accent); }
-  .h-display { font-family: var(--font-display); color: var(--ink); letter-spacing: -0.03em; }
-  /* The accent word in a display title is set in the serif italic, the same voice as notpritam.in. */
-  .h-display em, .accent-serif { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--accent); }
+  .h-display { font-family: var(--font-display); color: var(--ink); letter-spacing: -0.035em; }
+  /* The accent phrase in a display title takes the mark's indigo. */
+  .h-display em { font-style: normal; color: var(--mark); }
   .dashed-t { border-top: 1px solid var(--line-soft); }
   .dashed-b { border-bottom: 1px solid var(--line-soft); }
   .dashed-r { border-right: 1px solid var(--line-soft); }
   .link-hover { transition: color 0.15s ease; }
   .link-hover:hover { color: var(--accent); }
-  .skip-link { position: fixed; top: -100px; left: 16px; z-index: 100; padding: 12px 16px; background: var(--ink); color: var(--bg); border-radius: 9px; }
+  .skip-link { position: fixed; top: -100px; left: 16px; z-index: 100; padding: 12px 16px; background: var(--ink); color: var(--bg); border-radius: 10px; font-size: 14px; font-weight: 600; }
   .skip-link:focus { top: 12px; }
+  .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 
   /* =========================================================================
      TACTILE BUTTONS  .tb + .tb--primary | --brand | --tertiary | --outline | --ghost
+     By day the primary key is ink and the tertiary one white; by night the primary is a white key and the
+     tertiary smoked glass (the tokens above carry both).
      ========================================================================= */
   .tb {
     --tb-h: 40px;
@@ -259,18 +371,18 @@
   .tb:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 11px; }
   .tb svg { flex: none; }
   .tb--sm { --tb-h: 32px; padding: 0 12px; border-radius: 9px; font-size: 13px; gap: 6px; }
-  .tb--lg { --tb-h: 48px; padding: 0 20px; border-radius: 13px; font-size: 15px; gap: 10px; }
+  .tb--lg { --tb-h: 48px; padding: 0 20px; border-radius: 13px; font-size: 15px; font-weight: 600; gap: 10px; }
   .tb--icon { width: var(--tb-h); padding: 0; }
 
-  .tb--primary { color: #fff; background: var(--tb-primary-bg); box-shadow: var(--tb-primary-shadow); }
-  .tb--primary:hover { filter: brightness(1.22); }
+  .tb--primary { color: var(--tb-primary-ink); background: var(--tb-primary-bg); box-shadow: var(--tb-primary-shadow); }
+  .tb--primary:hover { filter: var(--tb-primary-hover); }
   .tb--primary:active { filter: none; background: var(--tb-primary-pressed-bg); box-shadow: var(--tb-primary-pressed-shadow); }
 
   .tb--brand { color: #fff; background: var(--tb-brand-bg); box-shadow: var(--tb-brand-shadow); }
   .tb--brand:hover { filter: brightness(1.1); }
   .tb--brand:active { filter: none; background: var(--tb-brand-pressed-bg); box-shadow: var(--tb-brand-pressed-shadow); }
 
-  .tb--tertiary { color: var(--ink); background: var(--tb-tertiary-bg); box-shadow: var(--tb-tertiary-shadow); }
+  .tb--tertiary { color: var(--tb-tertiary-ink); background: var(--tb-tertiary-bg); box-shadow: var(--tb-tertiary-shadow); }
   .tb--tertiary:hover { filter: var(--tb-tertiary-hover); }
   .tb--tertiary:active { filter: none; background: var(--tb-tertiary-pressed-bg); box-shadow: var(--tb-tertiary-pressed-shadow); }
 
@@ -284,210 +396,412 @@
   .tb:hover .tb__arrow { translate: 2px 0; }
   .tb:hover .tb__arrow--up { translate: 1.5px -1.5px; }
   .tb:hover .tb__arrow--back { translate: -2px 0; }
-  .tb__count { font-family: var(--font-mono); font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
+  /* A count riding in a key: a small recessed tile. */
+  .tb__count { min-width: 20px; padding: 3px 5px 2px; border-radius: 6px; background: var(--quiet-hover); color: var(--meta); font-family: var(--font-mono); font-size: 10.5px; line-height: 1.2; text-align: center; font-variant-numeric: tabular-nums; }
+  .tb--primary .tb__count { background: var(--tb-primary-count); color: inherit; }
+
+  /* =========================================================================
+     PIXEL CHIPS  Silkscreen labels and pastel tags
+     ========================================================================= */
+  /* The pixel-type label over a title: "12 POSTS". */
+  .px-chip {
+    display: inline-flex; align-items: center; gap: 9px; min-height: 30px; padding: 5px 12px 4px; border-radius: 9px;
+    background: color-mix(in srgb, var(--card) 82%, transparent);
+    box-shadow: 0 0 0 1px var(--line), 0 1px 0 var(--chip-lit) inset, 0 8px 18px -12px var(--card-shadow);
+    color: var(--ink); font-family: var(--pixel); font-size: 16px; font-weight: 400; line-height: 1.15; letter-spacing: 0.01em; text-transform: uppercase;
+    -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px);
+  }
+  .px-chip__dot { flex: none; width: 8px; height: 8px; background: var(--green); box-shadow: 0 0 0 3px color-mix(in srgb, var(--green) 26%, transparent); animation: px-pulse 1.8s ease-in-out infinite; }
+  /* A small stat in pixel type: "12 POSTS · 9 TAGS". */
+  .px-stat { display: inline-block; padding: 5px 10px 4px; border-radius: 8px; background: color-mix(in srgb, var(--card) 78%, transparent); box-shadow: 0 0 0 1px var(--line); color: var(--meta); font-family: var(--pixel); font-size: 8px; letter-spacing: 0.08em; line-height: 1.4; text-transform: uppercase; -webkit-backdrop-filter: blur(6px); backdrop-filter: blur(6px); }
+  .px-stat b { color: var(--ink); font-weight: 400; }
+  /* A pastel tag: each tag keeps one of four tones across the filter bar, the cards and the article. */
+  .topic { display: inline-block; padding: 4px 8px 3px; border-radius: 7px; background: var(--peri); color: var(--peri-ink); font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.2; text-transform: uppercase; }
+  .topic--violet { background: var(--violet); color: var(--violet-ink); }
+  .topic--mint { background: var(--mint); color: var(--mint-ink); }
+  .topic--peach { background: var(--peach); color: var(--peach-ink); }
+  .topic--peri { background: var(--peri); color: var(--peri-ink); }
+  a.topic { position: relative; z-index: 2; transition: filter 0.15s ease; }
+  a.topic:hover { filter: brightness(0.96) saturate(1.2); }
+  .pill { display: inline-block; padding: 4px 8px 3px; border-radius: 7px; background: var(--mint); color: var(--mint-ink); font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; line-height: 1.2; text-transform: uppercase; }
 
   /* =========================================================================
      BRAND MARK  the "not" sign (¬) completing a P
      ========================================================================= */
-  .np-mark { display: inline-flex; flex: none; color: var(--ink); --mark-not: var(--accent); }
-  .np-mark svg { display: block; }
-  .on-night .np-mark { --mark-not: #93a0ff; }
+  .np-mark { display: inline-flex; flex: none; color: var(--ink); --mark-not: var(--mark); }
+  .np-mark svg { display: block; overflow: visible; }
+  .np-mark path { transform-box: fill-box; transform-origin: 50% 100%; }
+  /* The ¬ lifts off and lands again when the brand is hovered. */
+  a:hover > .np-mark path { animation: px-wink 0.7s var(--ease); }
 
   /* =========================================================================
-     SITE HEADER  the same bar as notpritam.in
+     SITE HEADER  a quiet row at the top that becomes a floating frosted bar once the page scrolls
      ========================================================================= */
-  .np-header {
-    position: sticky; top: 0; z-index: 60;
-    display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
-    height: var(--header-h); padding: 0 var(--gutter);
-    background: color-mix(in srgb, var(--bg) 86%, transparent);
-    backdrop-filter: blur(16px) saturate(1.4); -webkit-backdrop-filter: blur(16px) saturate(1.4);
-    border-bottom: 1px solid var(--line-soft);
-    font-family: var(--font-sans);
+  .np-head { position: fixed; inset: 0 0 auto 0; z-index: 60; padding: 12px var(--gutter) 0; pointer-events: none; font-family: var(--font-sans); }
+  .np-head__bar {
+    pointer-events: auto; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 16px;
+    max-width: var(--page-wide); height: 56px; margin: 0 auto; padding: 0 10px 0 14px; border-radius: 18px;
+    transition: background-color 0.35s ease, box-shadow 0.35s ease, backdrop-filter 0.35s ease;
   }
-  .np-brand { display: inline-flex; align-items: center; gap: 10px; justify-self: start; color: var(--ink); font-size: 16px; font-weight: 600; letter-spacing: -0.03em; }
-  .np-brand__not { color: var(--meta); font-weight: 500; }
+  .np-head.is-scrolled .np-head__bar, .np-head.is-open .np-head__bar {
+    background: color-mix(in srgb, var(--bg) 76%, transparent);
+    box-shadow: 0 0 0 1px var(--line-soft), var(--glass-shadow);
+    -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+  }
+  .np-brand { display: inline-flex; align-items: center; gap: 9px; justify-self: start; color: var(--ink); font-size: 15px; font-weight: 600; letter-spacing: -0.03em; }
+  .np-brand > span:last-child { color: var(--meta); }
+  .np-brand--lg { font-size: 22px; letter-spacing: -0.04em; gap: 10px; }
+  .np-brand--lg > span:last-child { color: var(--ink); }
   .np-nav { display: flex; align-items: center; gap: 2px; padding: 4px; border-radius: 13px; background: var(--well); box-shadow: inset 0 0 0 1px var(--well-ring); }
   .np-nav a {
     display: inline-flex; align-items: center; gap: 5px; height: 30px; padding: 0 12px; border-radius: 9px;
-    color: var(--meta); font-size: 13.5px; font-weight: 500; white-space: nowrap;
+    color: var(--meta); font-size: 14px; font-weight: 500; white-space: nowrap; text-transform: lowercase;
     transition: color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease, translate 0.1s ease;
   }
   .np-nav a:hover { color: var(--ink); background: var(--quiet-hover); }
   .np-nav a:active { translate: 0 1px; }
-  .np-nav a[aria-current="page"] { color: var(--ink); background: var(--tb-tertiary-bg); box-shadow: var(--tb-tertiary-shadow); }
+  /* Where you are: the link stays raised. */
+  .np-nav a[aria-current] { color: var(--ink); background: var(--nav-here-bg); box-shadow: var(--nav-here-shadow); }
   .np-nav a svg { opacity: 0.55; }
-  .np-header__end { display: flex; align-items: center; justify-self: end; gap: 4px; }
-  .np-header__end .tb--primary { margin-left: 6px; }
+  .np-head__end { display: flex; align-items: center; justify-self: end; gap: 6px; }
+  .np-head .tb { --tb-h: 36px; border-radius: 10px; text-transform: lowercase; }
+  .np-head__end .tb--primary { margin-left: 2px; }
 
-  /* Reading progress under the header, on articles (scroll-driven; no JS). */
+  /* Day and night: the sun shows by day, the moon by night, crossfading in place. */
+  .np-theme { position: relative; }
+  .np-theme svg { position: absolute; inset: 0; margin: auto; transition: opacity 0.3s ease, rotate 0.5s var(--ease), scale 0.4s var(--ease); }
+  .np-theme__sun { opacity: var(--sun-on); rotate: calc(var(--moon-on) * 90deg); scale: calc(0.6 + var(--sun-on) * 0.4); }
+  .np-theme__moon { opacity: var(--moon-on); rotate: calc(var(--sun-on) * -90deg); scale: calc(0.6 + var(--moon-on) * 0.4); }
+
+  /* The hamburger: two lines that cross into an X. */
+  .np-burger { display: none; position: relative; width: 36px; height: 36px; border-radius: 10px; }
+  .np-burger i { position: absolute; left: 9px; right: 9px; height: 1.75px; border-radius: 2px; background: var(--ink); transition: translate 0.3s var(--ease), rotate 0.3s var(--ease); }
+  .np-burger i:first-child { top: 14px; }
+  .np-burger i:last-child { top: 21px; }
+  .np-head.is-open .np-burger i:first-child { translate: 0 3.5px; rotate: 45deg; }
+  .np-head.is-open .np-burger i:last-child { translate: 0 -3.5px; rotate: -45deg; }
+  .np-drawer { display: none; }
+
+  /* Reading progress along the top edge, on articles (scroll-driven; no JS). */
   @supports (animation-timeline: scroll()) {
     @media (prefers-reduced-motion: no-preference) {
-      body:has(.article-page) .np-header::after {
-        content: ""; position: absolute; left: 0; right: 0; bottom: -1px; height: 2px;
+      body:has(.article-page) .np-head::before {
+        content: ""; position: fixed; left: 0; right: 0; top: 0; height: 2px;
         background: var(--accent); transform-origin: left center; transform: scaleX(0);
         animation: reading-progress linear both; animation-timeline: scroll(root);
       }
     }
   }
 
-  @media (max-width: 860px) {
-    /* Phones: brand and actions on one row, the nav on a second, scrollable row. The bar scrolls away so reading gets the whole screen. */
-    .np-header { position: relative; grid-template-columns: 1fr auto; height: auto; gap: 10px; padding: 10px 14px; }
-    .np-header .np-nav { grid-column: 1 / -1; grid-row: 2; justify-self: stretch; overflow-x: auto; scrollbar-width: none; }
-    .np-header .np-nav::-webkit-scrollbar { display: none; }
-    .np-header .np-nav a { flex: 1 0 auto; justify-content: center; }
-    .np-brand { font-size: 15px; }
-    .np-header__wide { display: none; }
+  @media (max-width: 767px) {
+    .np-head { padding-top: 10px; }
+    .np-head__bar { grid-template-columns: 1fr auto; height: 52px; padding: 0 8px 0 12px; border-radius: 16px; }
+    .np-head__bar > .np-nav, .np-head__wide { display: none; }
+    .np-burger { display: block; }
+    .np-head.is-open .np-drawer {
+      pointer-events: auto; display: grid; gap: 14px; margin-top: 8px; padding: 18px; border-radius: 22px;
+      background: color-mix(in srgb, var(--bg) 88%, transparent); box-shadow: 0 0 0 1px var(--line-soft), var(--glass-shadow);
+      -webkit-backdrop-filter: blur(18px) saturate(1.5); backdrop-filter: blur(18px) saturate(1.5);
+      animation: px-rise 0.35s var(--ease) both;
+    }
+    .np-drawer nav { display: grid; }
+    .np-drawer nav a { display: flex; align-items: center; justify-content: space-between; padding: 12px 2px; border-bottom: 1px solid var(--line-soft); color: var(--ink); font-size: 24px; font-weight: 600; letter-spacing: -0.035em; text-transform: lowercase; }
+    .np-drawer nav a[aria-current] { color: var(--mark); }
+    .np-drawer nav a svg { opacity: 0.45; }
+    .np-head .np-drawer .tb { --tb-h: 50px; width: 100%; border-radius: 14px; font-size: 15.5px; font-weight: 600; }
   }
 
   /* =========================================================================
-     PAGE INTRO  eyebrow, display title with a serif-italic accent, a short aside
+     SKY BANNER  the band at the top of a list page: the page turns to a dithered sky behind the header and
+     the title, a sun or a moon hangs on the far side, and a strip of hills at the foot crumbles into the page.
      ========================================================================= */
-  .intro { display: grid; gap: 24px 64px; align-items: end; padding: clamp(40px, 5.5vw, 84px) 0 clamp(28px, 3.4vw, 44px); }
-  @media (min-width: 900px) { .intro--split { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); } }
-  .intro__title { margin-top: 14px; font-family: var(--font-display); font-size: clamp(38px, 4.6vw, 62px); font-weight: 500; line-height: 1.06; letter-spacing: -0.038em; color: var(--ink); text-wrap: balance; }
-  .intro__title em { font-family: var(--font-serif); font-style: italic; font-weight: 400; letter-spacing: -0.02em; color: var(--accent); }
-  .intro__title--sm { font-size: clamp(32px, 3.6vw, 46px); }
-  .intro__lede { max-width: 52ch; color: var(--text-soft); font-size: 16px; line-height: 1.65; }
-  .intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+  .sky-hero { position: relative; isolation: isolate; margin-top: calc(-1 * var(--header-h)); padding: clamp(128px, 15vw, 176px) 0 clamp(120px, 13vw, 168px); }
+  .sky-hero--compact { --cell: 4px; padding: clamp(116px, 12vw, 148px) 0 clamp(112px, 11vw, 148px); }
+  .sky-hero__sky {
+    position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none;
+    background-color: var(--bg);
+    /* Before the tiles decode (they are inline, so this is one frame at most) the sky is a plain gradient. */
+    background-image: var(--horizon-img), var(--stars-img), var(--sky-img), var(--sky-fallback);
+    background-repeat: repeat-x, repeat-x, repeat-x, no-repeat;
+    background-position: center bottom, center bottom, left bottom, center bottom;
+    background-size: calc(var(--px-land-cols) * var(--cell)) auto, calc(var(--px-land-cols) * var(--star-cell)) auto, calc(4 * var(--cell)) auto,
+      100% calc(var(--px-sky-rows) * var(--cell));
+    image-rendering: pixelated;
+  }
+  .sky-hero__in { display: grid; grid-template-columns: minmax(0, 1fr); gap: 32px 56px; align-items: end; }
+  .sky-hero.has-aside .sky-hero__in { grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); }
+  .sky-hero__copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
+  .sky-hero__before { margin-bottom: 18px; }
+  .sky-hero .px-chip { margin-bottom: 22px; }
+  .sky-hero__title { max-width: 15ch; font-family: var(--font-display); font-size: clamp(2.7rem, 7vw, 5.4rem); font-weight: 650; letter-spacing: -0.055em; line-height: 0.98; color: var(--ink); text-wrap: balance; }
+  .sky-hero--compact .sky-hero__title { max-width: 18ch; font-size: clamp(2.5rem, 5.6vw, 4.4rem); }
+  .sky-hero__title em { font-style: normal; color: var(--mark); }
+  .sky-hero__lead { max-width: 54ch; margin-top: 22px; color: var(--on-sky); font-size: clamp(1.02rem, 1.5vw, 1.2rem); line-height: 1.55; text-wrap: pretty; }
+  .sky-hero__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 10px; margin-top: 30px; }
+  .sky-hero__aside { min-width: 0; }
+
+  /* What hangs in the sky, and the helpers: each is one empty element with a tiny generated picture (pixel-art.css). */
+  .px-sprite, .px-cloud, .px-sun, .px-moon { display: block; flex: none; background: no-repeat center / 100% 100%; image-rendering: pixelated; }
+  .px-sprite { --s: 3px; width: calc(14 * var(--s)); height: calc(14 * var(--s)); }
+  .px-sprite--spark { background-image: var(--px-spark); }
+  .px-sprite--shell { background-image: var(--px-shell); }
+  .px-sprite--lens { background-image: var(--px-lens); }
+  .px-sprite--plug { background-image: var(--px-plug); }
+  .px-decor { position: absolute; inset: 0; }
+  .px-decor > i { position: absolute; }
+  .px-cloud { --s: 6px; width: calc(20 * var(--s)); height: calc(8 * var(--s)); background-image: var(--cloud-img); animation: px-drift 46s linear infinite alternate; }
+  .px-cloud--slow { animation-duration: 74s; }
+  .px-sun, .px-moon { right: max(var(--gutter), calc(50% - var(--page-wide) / 2 + 40px)); top: clamp(92px, 12vw, 132px); transition: opacity 0.4s ease; }
+  .px-sun { width: 78px; height: 78px; background-image: var(--px-sun); opacity: var(--sun-on); }
+  .px-moon { width: 60px; height: 60px; margin: 9px; background-image: var(--px-moon); opacity: var(--moon-on); }
+  /* A twinkling plus, three art pixels across. */
+  .px-sparkle {
+    width: 12px; height: 12px; background: currentColor; animation: px-twinkle 3.2s steps(4, end) infinite;
+    clip-path: polygon(33.4% 0, 66.6% 0, 66.6% 33.4%, 100% 33.4%, 100% 66.6%, 66.6% 66.6%, 66.6% 100%, 33.4% 100%, 33.4% 66.6%, 0 66.6%, 0 33.4%, 33.4% 33.4%);
+  }
+  .px-sparkle--1 { color: var(--spark-1); }
+  .px-sparkle--2 { color: var(--spark-2); }
+  .px-sparkle--3 { color: var(--spark-3); }
+  .sky-hero.has-aside .px-sun, .sky-hero.has-aside .px-moon { top: clamp(84px, 9vw, 108px); }
+
+  /* The four helpers on the far side of the sky. */
+  .crew { display: flex; flex-direction: column; align-items: flex-end; gap: 14px; padding-bottom: 6px; }
+  .crew__row { display: flex; align-items: flex-end; gap: 18px; }
+  .crew__row .px-sprite { animation: px-hopping 2.8s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+  .crew__row .px-sprite:nth-child(even) { margin-bottom: 14px; }
+
+  @media (max-width: 760px) {
+    .sky-hero.has-aside .sky-hero__in { grid-template-columns: minmax(0, 1fr); }
+    .sky-hero__aside { display: none; }
+    .px-sun, .px-moon { top: 78px; scale: 0.72; transform-origin: 100% 0; }
+    .px-chip__more { display: none; }
+    /* One cloud is enough behind a phone's worth of words. */
+    .px-cloud--slow, .px-wide { display: none; }
+  }
 
   /* =========================================================================
-     FILTER BAR  quiet labels; the chosen one lifts as a white key
+     LIST BODY  the filter bar rides up over the hills' fade, so banner and list read as one piece
      ========================================================================= */
-  .controls { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 24px; padding: 14px 0; border-block: 1px solid var(--line-soft); }
-  .filters { display: flex; flex-wrap: wrap; align-items: center; gap: 2px; min-width: 0; }
-  .filters a {
-    display: inline-flex; align-items: center; gap: 7px; height: 32px; padding: 0 12px; border-radius: 9px;
-    color: var(--meta); font-size: 13.5px; font-weight: 500; white-space: nowrap; transition: var(--tb-transition);
+  .list-body { position: relative; z-index: 1; margin-top: clamp(-64px, -5vw, -36px); }
+  .blog-bar {
+    display: flex; align-items: center; gap: 10px; padding: 10px; border-radius: var(--r);
+    background: color-mix(in srgb, var(--card) 88%, transparent);
+    box-shadow: 0 0 0 1px var(--line-soft), 0 22px 44px -30px var(--card-shadow);
+    -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
   }
-  .filters a:hover { color: var(--ink); background: var(--quiet-hover); }
-  .filters a:active { translate: 0 1px; }
-  .filters a[aria-current="page"] { color: var(--ink); background: var(--tb-tertiary-bg); box-shadow: var(--tb-tertiary-shadow); }
-  .filters a > span { font-family: var(--font-mono); font-size: 11px; color: var(--faint); font-variant-numeric: tabular-nums; }
-  .controls .search-field { width: min(100%, 300px); }
-  @media (max-width: 780px) {
-    /* Filters stay on one line and scroll sideways, with feathered edges. */
-    .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; width: calc(100% + 2 * var(--gutter)); margin-inline: calc(-1 * var(--gutter)); padding: 6px var(--gutter) 8px;
-      mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 28px), transparent);
-      -webkit-mask-image: linear-gradient(to right, transparent, black 16px, black calc(100% - 28px), transparent); }
-    .filters::-webkit-scrollbar { display: none; }
-    .filters a { flex: none; }
-    .controls .search-field { width: 100%; }
-  }
-
+  .filters { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  .filters .tb { --tb-h: 38px; padding: 0 13px; border-radius: 12px; font-size: 13.5px; }
+  .filters__dot { flex: none; width: 8px; height: 8px; padding: 0; border-radius: 3px; background: currentColor; }
+  .filters .tb--primary .filters__dot { color: inherit; opacity: 0.85; }
   .search-field {
-    display: flex; align-items: center; gap: 9px; height: 40px; padding: 0 12px; border: 1px solid var(--line-soft); border-radius: 10px;
-    background: var(--card); color: var(--meta); transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    display: flex; flex: none; align-items: center; gap: 9px; height: 42px; padding: 0 13px; border-radius: 14px;
+    background: var(--soft); box-shadow: inset 0 0 0 1px var(--line-soft), inset 0 1px 2px rgba(20, 20, 60, 0.05); color: var(--faint);
+    transition: box-shadow 0.2s ease, background-color 0.2s ease, color 0.2s ease;
   }
-  .search-field:focus-within { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(var(--accent-rgb), 0.14); }
-  .search-field input { width: 100%; min-width: 0; background: transparent; color: var(--ink); font-size: 14.5px; outline: none; }
-  .search-field input::placeholder { color: var(--faint); }
-  .search-field kbd { font-family: var(--font-mono); font-size: 10.5px; color: var(--faint); border: 1px solid var(--line-soft); border-radius: 5px; padding: 1px 5px; }
+  .blog-bar .search-field { width: min(280px, 30%); }
+  .search-field:focus-within { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--accent), 0 0 0 4px rgba(var(--accent-rgb), 0.16); color: var(--accent); }
+  .search-field input { flex: 1; min-width: 0; height: 100%; padding: 0; border: 0; outline: none; background: none; color: var(--ink); font: inherit; font-size: 14.5px; text-overflow: ellipsis; }
+  .search-field input::placeholder { color: var(--faint); opacity: 1; }
+  .search-field input::-webkit-search-cancel-button { display: none; }
+  .search-field--lg { height: 52px; padding: 0 16px; border-radius: 16px; }
+  .search-field--lg input { font-size: 16px; }
 
-  .results-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; padding: 18px 0 0; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.05em; text-transform: uppercase; color: var(--meta); }
+  .results-meta { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 20px; margin: 22px 4px 18px; font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--faint); }
+  .results-meta > :first-child { color: var(--meta); }
 
   /* =========================================================================
-     POST CARDS  the same card as the blog index on notpritam.in
+     KINETIC CARD  a light follows the pointer across the card and along its border, and the card leans a few
+     degrees toward it (components/site/kinetic.tsx writes --kx --ky --mx --my). --on is 0 at rest and 1 under
+     the pointer or with keyboard focus inside.
      ========================================================================= */
-  .post-grid { display: grid; gap: 24px; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); padding: 24px 0 8px; }
-  .post-card {
-    position: relative; display: flex; flex-direction: column; height: 100%; overflow: hidden;
-    border: 1px solid var(--line-soft); border-radius: 18px; background: var(--card);
-    transition: border-color 0.26s var(--ease), transform 0.26s var(--ease), box-shadow 0.26s var(--ease);
+  .kin {
+    --on: 0; --kx: 0; --ky: 0; --tm: 3;
+    position: relative; isolation: isolate; border-radius: var(--r); background: var(--card);
+    box-shadow: 0 0 0 1px var(--line-soft), 0 calc(10px + var(--on) * 22px) calc(24px + var(--on) * 28px) -26px var(--card-shadow);
+    transform: perspective(1100px) rotateX(calc(var(--ky) * var(--tm) * -1deg)) rotateY(calc(var(--kx) * var(--tm) * 1deg));
+    translate: 0 calc(var(--on) * -5px);
+    transition: translate 0.55s var(--ease), box-shadow 0.45s ease;
   }
-  .post-card:hover { border-color: rgba(var(--accent-rgb), 0.4); transform: translateY(-3px); box-shadow: var(--card-lift); }
-  .post-card:focus-within { border-color: rgba(var(--accent-rgb), 0.55); }
-  .post-card__cover { position: relative; display: block; background: var(--bg-muted); border-bottom: 1px solid var(--line-soft); overflow: hidden; }
-  .post-card__cover img { width: 100%; aspect-ratio: 1.88; object-fit: cover; transition: transform 0.6s var(--ease); }
-  .post-card:hover .post-card__cover img { transform: scale(1.025); }
-  .post-card__arrow {
-    position: absolute; top: 12px; right: 12px; display: grid; place-items: center; width: 32px; height: 32px; border-radius: 9px;
-    background: #0d0e12; color: #fff; box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.22), 0 0 0 0.5px rgba(255, 255, 255, 0.2), 0 4px 12px -2px rgba(0, 0, 0, 0.4);
-    transition: background-color 0.26s var(--ease), transform 0.26s var(--ease);
+  @media (hover: hover) { .kin:hover { --on: 1; } }
+  .kin:has(:focus-visible) { --on: 1; }
+  .kin::before {
+    content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(420px circle at var(--mx, 50%) var(--my, 0%), var(--sheen), transparent 64%);
+    opacity: calc(var(--on) * 0.85); transition: opacity 0.45s ease;
   }
-  .post-card:hover .post-card__arrow { background: #2b3cf7; transform: translate(2px, -2px); }
-  .post-card__copy { display: flex; flex: 1; flex-direction: column; padding: 20px 22px 0; }
-  .post-card__meta { display: flex; flex-wrap: wrap; gap: 4px 10px; font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.04em; text-transform: uppercase; color: var(--meta); }
-  .post-card__meta > span:first-child { color: var(--accent); }
-  .post-card__title { margin-top: 12px; font-size: 20px; font-weight: 500; line-height: 1.24; letter-spacing: -0.025em; color: var(--ink); text-wrap: balance; }
-  /* The title link covers the whole card, so the card is one target. */
-  .post-card__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: 18px; }
-  .post-card__title a:focus-visible { outline: none; }
-  .post-card__title a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: -2px; }
-  .post-card__desc { margin-top: 10px; color: var(--text-soft); font-size: 14.5px; line-height: 1.6; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
-  .post-card__bottom { margin-top: auto; padding-top: 18px; }
-  .post-card__bottom > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 13px 0; border-top: 1px solid var(--line-soft); font-size: 13px; color: var(--ink); }
-  .post-card__read { display: inline-flex; align-items: center; gap: 5px; font-weight: 500; color: var(--meta); transition: color 0.2s ease; }
-  .post-card:hover .post-card__read { color: var(--accent); }
+  .kin__edge {
+    position: absolute; inset: 0; z-index: 4; padding: 1.5px; border-radius: inherit; pointer-events: none;
+    background: radial-gradient(280px circle at var(--mx, 50%) var(--my, 0%), var(--edge-hot), transparent 74%), linear-gradient(var(--edge), var(--edge));
+    -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+    mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+    opacity: var(--on); transition: opacity 0.4s ease;
+  }
 
-  /* The featured post: the same card, laid on its side. */
-  .featured { margin-top: 28px; }
-  .featured .post-card__title { font-size: clamp(24px, 2.6vw, 34px); line-height: 1.14; letter-spacing: -0.032em; }
-  .featured .post-card__desc { font-size: 16px; -webkit-line-clamp: 4; }
-  .featured .post-card__copy { padding: clamp(22px, 2.6vw, 36px); }
-  .featured .post-card__bottom { padding-top: 24px; }
-  .featured .post-card__bottom > div { padding: 0; border-top: 0; }
-  @media (min-width: 860px) {
-    .featured { flex-direction: row-reverse; align-items: stretch; }
-    .featured .post-card__cover { flex: 0 0 56%; border-bottom: 0; border-left: 1px solid var(--line-soft); }
-    .featured .post-card__cover img { height: 100%; aspect-ratio: 1.88; object-position: left top; }
-    .featured .post-card__copy { justify-content: center; }
-    .featured .post-card__bottom { margin-top: 0; }
+  /* =========================================================================
+     POST CARDS  the same card as notpritam.in/blog: the cover in a rounded frame, a tag chip, the title,
+     a short description and a "Read story" line. The title's link covers the whole card.
+     ========================================================================= */
+  .post-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
+  .post-card { --tm: 2.4; display: flex; min-width: 0; }
+  .post-card__in { display: flex; flex: 1; flex-direction: column; min-width: 0; padding: 10px; border-radius: inherit; color: var(--ink); }
+  .post-card__cover { position: relative; display: block; flex: none; overflow: hidden; border-radius: 17px; background: var(--soft); aspect-ratio: 16 / 9; }
+  .post-card__cover img { width: 100%; height: 100%; object-fit: cover; scale: calc(1 + var(--on) * 0.035); transition: scale 0.7s var(--ease); }
+  /* A hairline over the picture, so a pale cover still has an edge by day and a dark one by night. */
+  .post-card__cover::after { content: ""; position: absolute; inset: 0; border-radius: inherit; box-shadow: inset 0 0 0 1px var(--line); pointer-events: none; }
+  .post-card__open {
+    position: absolute; top: 10px; right: 10px; display: grid; place-items: center; width: 34px; height: 34px; border-radius: 11px;
+    background: #ffffff; color: #141416; box-shadow: 0 0 0 1px rgba(20, 20, 22, 0.1), 0 8px 16px -8px rgba(20, 20, 60, 0.5);
+    opacity: var(--on); scale: calc(0.82 + var(--on) * 0.18); transition: opacity 0.3s ease, scale 0.45s var(--ease);
   }
-  .pill { display: inline-flex; align-items: center; gap: 6px; height: 22px; padding: 0 8px; border-radius: 999px; background: var(--accent-soft); color: var(--accent); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.2); font-family: var(--font-mono); font-size: 10.5px; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; }
+  .post-card__copy { display: flex; flex: 1; flex-direction: column; padding: 16px 10px 8px; }
+  .post-card__meta { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 10px; color: var(--faint); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.03em; }
+  .post-card__read::before { content: "·"; margin-inline-end: 10px; }
+  .post-card__title { margin-top: 13px; font-family: var(--font-display); font-size: 1.22rem; font-weight: 650; letter-spacing: -0.035em; line-height: 1.2; color: var(--ink); text-wrap: balance; }
+  /* The title link covers the whole card, so the card is one target. */
+  .post-card__title a::after { content: ""; position: absolute; inset: 0; z-index: 1; border-radius: var(--r); }
+  .post-card__title a:focus-visible { outline: none; }
+  .post-card__title a:focus-visible::after { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .post-card__desc { display: -webkit-box; margin-top: 9px; overflow: hidden; color: var(--meta); font-size: 14.5px; line-height: 1.5; -webkit-box-orient: vertical; -webkit-line-clamp: 3; line-clamp: 3; }
+  .post-card__go { display: inline-flex; align-items: center; gap: 6px; margin-top: auto; padding-top: 16px; font-size: 13.5px; font-weight: 600; color: var(--ink); }
+  .post-card__go svg { color: var(--mark); translate: calc(var(--on) * 2px) calc(var(--on) * -2px); transition: translate 0.4s var(--ease); }
+
+  /* The lead post: two columns and two rows of the grid, with the cover taking whatever height is left. */
+  @media (min-width: 981px) {
+    .post-grid.has-lead .post-card--lead { grid-column: span 2; grid-row: span 2; }
+    .post-card--lead .post-card__cover { flex: 1; min-height: 300px; aspect-ratio: auto; border-radius: 18px; }
+    .post-card--lead .post-card__cover img { object-position: left top; }
+    .post-card--lead .post-card__copy { flex: none; padding: 20px 14px 12px; }
+    .post-card--lead .post-card__title { max-width: 22ch; font-size: clamp(1.7rem, 2.5vw, 2.15rem); letter-spacing: -0.045em; line-height: 1.08; }
+    .post-card--lead .post-card__desc { max-width: 62ch; font-size: 16px; -webkit-line-clamp: 2; line-clamp: 2; }
+  }
+  @media (max-width: 980px) {
+    .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .post-grid.has-lead .post-card--lead { grid-column: 1 / -1; }
+    .blog-bar { flex-direction: column-reverse; align-items: stretch; }
+    .blog-bar .search-field { width: auto; }
+  }
+  @media (max-width: 640px) {
+    .post-grid { grid-template-columns: minmax(0, 1fr); gap: 16px; }
+    /* The keys slide sideways in one row rather than stacking into a wall. */
+    .filters { flex-wrap: nowrap; margin-inline: -10px; padding: 2px 10px; overflow-x: auto; scrollbar-width: none; -webkit-overflow-scrolling: touch; }
+    .filters::-webkit-scrollbar { display: none; }
+    .filters .tb { flex: none; }
+    .results-meta > :last-child:not(:first-child) { display: none; }
+  }
 
   .author-chip { display: inline-flex; align-items: center; gap: 9px; font-size: 13.5px; font-weight: 500; color: var(--ink); }
   .author-chip img { border-radius: 999px; box-shadow: 0 0 0 1px var(--line-soft); }
   a.author-chip { position: relative; z-index: 2; transition: color 0.15s ease; }
   a.author-chip:hover { color: var(--accent); }
 
-  .pagination { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 28px 0 8px; }
+  .pagination { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 12px; padding: 32px 0 8px; }
   .pagination > :last-child { justify-self: end; }
+  .pagination__at { color: var(--meta); font-family: var(--font-mono); font-size: 11.5px; letter-spacing: 0.04em; text-transform: uppercase; }
 
-  /* Small soft panels: the FoundKeep card, the empty state. */
-  .panel { border: 1px solid var(--line-soft); border-radius: 18px; background: var(--bg-muted); }
-  .empty { display: grid; justify-items: center; gap: 10px; margin: 28px 0; padding: 56px 24px; border: 1px dashed var(--line); border-radius: 16px; background: var(--card); text-align: center; color: var(--text-soft); }
-  .empty h2 { font-size: 22px; font-weight: 500; letter-spacing: -0.025em; color: var(--ink); }
+  /* Soft panels: the FoundKeep card, the empty state, the closing note. */
+  .panel { border-radius: var(--r); background: var(--soft); box-shadow: inset 0 0 0 1px var(--line-soft); }
+  .surface { border-radius: var(--r); background: var(--card); box-shadow: 0 0 0 1px var(--line-soft), 0 10px 24px -26px var(--card-shadow); }
+  .empty { display: flex; flex-direction: column; align-items: center; padding: clamp(44px, 7vw, 80px) 24px; border-radius: var(--r); background: var(--soft); box-shadow: inset 0 0 0 1px var(--line-soft); text-align: center; color: var(--meta); }
+  .empty .px-sprite { margin-bottom: 18px; animation: px-hopping 2.8s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+  .empty h2 { font-size: 1.7rem; font-weight: 650; letter-spacing: -0.04em; color: var(--ink); }
+  .empty p { margin: 8px 0 22px; }
+  .note { display: flex; align-items: center; gap: 18px; margin-top: clamp(36px, 5vw, 56px); padding: 18px 20px; border-radius: var(--r); background: var(--peri); box-shadow: inset 0 0 0 1px var(--line-soft); }
+  .note__art { display: grid; flex: none; place-items: center; width: 60px; height: 60px; border-radius: 18px; background: var(--card); box-shadow: 0 0 0 1px var(--line-soft); }
+  .note p { flex: 1; max-width: 62ch; color: var(--ink); font-size: 15.5px; line-height: 1.5; }
+  .note .tb { flex: none; }
+  @media (max-width: 640px) {
+    .note { flex-direction: column; align-items: flex-start; padding: 20px; }
+    .note .tb { width: 100%; }
+  }
 
   /* =========================================================================
-     SITE FOOTER  the night footer of notpritam.in: mark, three columns, the wordmark
+     ABOUT  each band of the page is a rounded card; the pieces inside it are soft tiles
      ========================================================================= */
-  .site-footer { position: relative; margin-top: clamp(72px, 9vw, 128px); padding: clamp(40px, 5vw, 64px) 0 36px; background: #090a0e; color: var(--meta); overflow: hidden; border-top: 1px solid var(--line-soft); }
-  .site-footer__top { display: flex; justify-content: space-between; align-items: flex-start; gap: 32px; }
-  .site-footer__mark { display: inline-flex; color: #fff; transition: transform 0.6s var(--ease); }
-  .site-footer__mark:hover { transform: translateY(-4px); }
-  .site-footer__lead { display: grid; gap: 18px; max-width: 34ch; }
-  .site-footer__lead p { font-size: 14.5px; line-height: 1.55; color: var(--meta); }
-  .site-footer__cols { display: grid; grid-template-columns: repeat(3, auto); gap: 24px clamp(32px, 6vw, 88px); }
-  .site-footer__cols > div { display: grid; align-content: start; justify-items: start; gap: 4px; }
-  .site-footer__label { margin-bottom: 8px; font-family: var(--font-mono); font-size: 10.5px; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255, 255, 255, 0.6); }
-  .site-footer__cols a { display: inline-flex; align-items: center; gap: 5px; padding: 4px 0; font-size: 15px; font-weight: 500; color: #e9eaf0; transition: color 0.15s ease; }
+  .about-page { display: grid; gap: 20px; padding-top: clamp(12px, 2vw, 28px); }
+  .about-card { min-width: 0; padding: clamp(20px, 3.2vw, 40px); border-radius: var(--r); background: var(--card); box-shadow: 0 0 0 1px var(--line-soft), 0 10px 24px -26px var(--card-shadow); scroll-margin-top: calc(var(--header-h) + 8px); }
+  .tile { min-width: 0; border-radius: var(--r-sm); background: var(--soft); box-shadow: inset 0 0 0 1px var(--line-soft); }
+  .tile--lift { transition: translate 0.45s var(--ease), box-shadow 0.35s ease, background-color 0.25s ease; }
+  @media (hover: hover) {
+    .tile--lift:hover { translate: 0 -3px; background: var(--card); box-shadow: inset 0 0 0 1px rgba(var(--accent-rgb), 0.3), 0 22px 40px -28px var(--card-shadow); }
+  }
+
+  /* =========================================================================
+     ARTICLE CHROME  the byline and share bar, the neighbours, more writing (the prose itself is in article.css)
+     ========================================================================= */
+  .share-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px 16px; padding: 8px 8px 8px 14px; border-radius: var(--r-sm); background: var(--soft); box-shadow: inset 0 0 0 1px var(--line-soft); }
+  .adjacent { display: grid; gap: 12px; }
+  @media (min-width: 768px) { .adjacent { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+  .adjacent a { display: block; height: 100%; padding: 18px 20px; border-radius: 20px; background: var(--card); box-shadow: 0 0 0 1px var(--line-soft), 0 10px 24px -26px var(--card-shadow); transition: translate 0.45s var(--ease), box-shadow 0.35s ease; }
+  .adjacent a:hover { translate: 0 -3px; box-shadow: 0 0 0 1px rgba(var(--accent-rgb), 0.35), 0 26px 44px -28px var(--card-shadow); }
+  .adjacent a:active { translate: 0 0; }
+  .adjacent a > span:last-child { display: block; margin-top: 10px; font-size: 17px; font-weight: 600; line-height: 1.3; letter-spacing: -0.03em; color: var(--ink); text-wrap: balance; }
+  .more-writing { margin-top: 64px; padding-top: 28px; border-top: 1px solid var(--line-soft); }
+  .more-writing .post-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 18px; }
+  @media (max-width: 640px) { .more-writing .post-grid { grid-template-columns: minmax(0, 1fr); } }
+
+  /* A plain page title, where there is no sky (about, a missing page). */
+  .intro { display: grid; gap: 24px 64px; align-items: end; padding: clamp(28px, 4.5vw, 64px) 0 clamp(28px, 3.4vw, 44px); }
+  .intro__title { margin-top: 14px; font-family: var(--font-display); font-size: clamp(2.5rem, 5.6vw, 4.4rem); font-weight: 650; line-height: 1; letter-spacing: -0.055em; color: var(--ink); text-wrap: balance; }
+  .intro__title em { font-style: normal; color: var(--mark); }
+  .intro__title--sm { font-size: clamp(2.1rem, 4vw, 3.2rem); }
+  .intro__lede { max-width: 52ch; color: var(--text-soft); font-size: 16px; line-height: 1.65; }
+  .intro__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 18px; }
+
+  /* =========================================================================
+     SITE FOOTER  a strip of pixel meadow where the four helpers hop about; it crumbles into the footer:
+     who he is, three columns of links, and a bottom bar.
+     ========================================================================= */
+  .site-footer { position: relative; margin-top: clamp(56px, 7vw, 96px); }
+  .meadow {
+    --cell: 5px;
+    position: relative; height: calc(var(--px-meadow-rows) * var(--cell)); overflow: hidden;
+    background: var(--meadow-img) repeat-x center bottom / calc(var(--px-land-cols) * var(--cell)) auto, linear-gradient(var(--bg) 40%, var(--foot)); image-rendering: pixelated;
+  }
+  .meadow__sprites { position: absolute; left: 0; right: 0; bottom: calc(13 * var(--cell)); display: flex; align-items: flex-end; justify-content: center; gap: clamp(18px, 3vw, 30px); }
+  .meadow__sprites .px-sprite { animation: px-hopping 2.8s cubic-bezier(0.3, 0, 0.3, 1) infinite; }
+  .meadow__sprites .px-sprite:nth-child(even) { margin-bottom: calc(2 * var(--cell)); }
+  .site-footer__body { background: var(--foot); padding: clamp(28px, 4vw, 48px) 0 28px; }
+  .site-footer__top { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr); gap: 40px clamp(32px, 6vw, 96px); align-items: start; }
+  .site-footer__lead { display: grid; justify-items: start; gap: 16px; max-width: 36ch; }
+  .site-footer__lead p { font-size: 14.5px; line-height: 1.6; color: var(--meta); }
+  .site-footer__actions { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: 4px; }
+  .site-footer__social { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 999px; color: var(--meta); box-shadow: inset 0 0 0 1px var(--line); transition: color 0.15s ease, background-color 0.15s ease, translate 0.25s var(--ease); }
+  .site-footer__social:hover { color: var(--ink); background: var(--quiet-hover); translate: 0 -2px; }
+  .site-footer__actions .tb { margin-left: 6px; text-transform: lowercase; }
+  .site-footer__cols { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 28px 24px; }
+  .site-footer__cols > div { display: grid; align-content: start; justify-items: start; gap: 2px; }
+  .site-footer__cols h2 { margin-bottom: 8px; font-family: var(--font-mono); font-size: 12.5px; font-weight: 500; letter-spacing: 0; text-transform: lowercase; color: var(--faint); }
+  .site-footer__cols a { display: inline-flex; align-items: center; gap: 5px; padding: 4px 0; font-size: 14.5px; color: var(--ink); transition: color 0.15s ease; }
   .site-footer__cols a svg { opacity: 0.45; }
-  .site-footer__cols a:hover { color: #93a0ff; }
-  .site-footer__word { margin: clamp(32px, 5vw, 64px) 0 0 -0.05em; font-size: clamp(64px, 19.5vw, 300px); font-weight: 600; line-height: 0.8; letter-spacing: -0.07em; color: rgba(255, 255, 255, 0.07); white-space: nowrap; user-select: none; }
-  /* Decoration only: the letters come from CSS, so they are not page text. */
-  .site-footer__word span::before { content: attr(data-w); }
-  .site-footer__word span:first-child { color: rgba(147, 160, 255, 0.22); }
-  .site-footer__base { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 20px; margin-top: clamp(24px, 3vw, 40px); font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em; text-transform: uppercase; }
-  .site-footer__base a:hover { color: #93a0ff; }
+  .site-footer__cols a:hover, .site-footer__bar a:hover { color: var(--accent); }
+  .site-footer__bar { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px 24px; margin-top: clamp(28px, 4vw, 48px); padding-top: 20px; border-top: 1px solid var(--line-soft); font-size: 13px; color: var(--faint); }
+  .site-footer__bar > span:last-child { display: flex; flex-wrap: wrap; gap: 6px 20px; }
+  .site-footer__bar a { color: var(--meta); transition: color 0.15s ease; }
   @media (max-width: 760px) {
-    .site-footer__top { flex-direction: column; }
-    .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); width: 100%; }
+    .meadow { --cell: 4px; }
+    .site-footer__top { grid-template-columns: minmax(0, 1fr); }
+    .site-footer__cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   }
 }
 
 @keyframes reading-progress { to { transform: scaleX(1); } }
+@keyframes px-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--green) 0%, transparent); } }
+@keyframes px-drift { from { translate: -18px 0; } to { translate: 42px 0; } }
+@keyframes px-twinkle { 0%, 100% { opacity: 1; scale: 1; } 50% { opacity: 0.25; scale: 0.6; } }
+@keyframes px-rise { from { opacity: 0; translate: 0 -8px; } }
+@keyframes px-wink { 0%, 100% { translate: 0 0; rotate: 0deg; } 40% { translate: 2px -5px; rotate: 9deg; } 70% { translate: 0 1px; } }
+@keyframes px-hopping {
+  0%, 58%, 100% { transform: none; }
+  66% { transform: translateY(2px) scale(1.06, 0.92); }
+  78% { transform: translateY(-16px) scale(0.96, 1.05); }
+  90% { transform: translateY(1px) scale(1.04, 0.95); }
+}
 
 @media (prefers-reduced-motion: reduce) {
-  .post-card, .post-card__cover img, .post-card__arrow, .tb, .tb__arrow, .site-footer__mark { transition: none; }
-  .post-card:hover { transform: none; }
-  .post-card:hover .post-card__cover img { transform: none; }
+  .tb, .tb__arrow, .kin, .post-card__cover img, .post-card__open, .np-theme svg, .np-head__bar, .site-footer__social, .tile--lift, .adjacent a { transition: none; }
+  .tile--lift:hover, .adjacent a:hover { translate: none; }
+  .kin { transform: none; translate: none; }
+  .px-cloud, .px-sparkle, .px-sprite, .px-chip__dot, .np-mark path, .np-head.is-open .np-drawer { animation: none !important; }
 }
 
 main { container-type: inline-size; }
-
-/* The featured card's "Read the post" key is part of the card's one link: it lights and presses with the card. */
-.post-card:hover .post-card__bottom .tb--primary { filter: brightness(1.22); }
-.post-card:hover .post-card__bottom .tb__arrow { translate: 2px 0; }
-.post-card:active .post-card__bottom .tb { translate: 0 1px; }

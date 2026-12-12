@@ -13,6 +13,7 @@ import { getDb } from '@/lib/db/client';
 import { getAdjacent, getPublishedBySlug, getRedirect, listRelated } from '@/lib/posts/queries';
 import { blogPostingJsonLd, breadcrumbJsonLd } from '@/lib/seo/jsonld';
 import { getSettings, siteUrl } from '@/lib/settings';
+import { tagTone } from '@/lib/tag-tone';
 import '@/app/article.css';
 
 export const dynamic = 'force-dynamic';
@@ -63,20 +64,25 @@ export default async function ArticlePage({ params }: Params) {
   return (
     <div className="page-wide article-page">
       <JsonLd data={[blogPostingJsonLd(post, s, base), breadcrumbJsonLd([{ name: 'Writing', url: `${base}/` }, { name: post.title, url }])]} />
-      <div className="grid gap-12 py-10 md:py-12 lg:grid-cols-[minmax(0,1fr)_var(--rail)] lg:gap-16">
+      <div className="grid gap-12 pb-4 pt-6 md:pt-10 lg:grid-cols-[minmax(0,1fr)_var(--rail)] lg:gap-16">
         <article className="min-w-0 max-w-[var(--page)]">
           <ArticleHeader post={post} settings={s} url={url} />
           <ArticleBody html={post.bodyHtml} />
           {post.tags.length > 0 && (
             <ul className="mt-12 flex flex-wrap gap-2" aria-label="Tags">
               {post.tags.map((t) => (
-                <li key={t}><Link href={`/tag/${encodeURIComponent(t)}`} className="tb tb--sm tb--tertiary">{t}</Link></li>
+                <li key={t}>
+                  <Link href={`/tag/${encodeURIComponent(t)}`} className="tb tb--sm tb--tertiary">
+                    <i className={`filters__dot topic--${tagTone(t)}`} aria-hidden="true" />
+                    {t}
+                  </Link>
+                </li>
               ))}
             </ul>
           )}
           <FoundKeepPromo slug={post.slug} variant="banner" />
           <PrevNext older={older} newer={newer} />
-          <MoreWriting posts={related} settings={s} />
+          <MoreWriting posts={related} />
         </article>
         <aside className="hidden lg:block">
           <div className="sticky" style={{ top: 'calc(var(--header-h) + 32px)' }}>

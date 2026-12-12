@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import { notFound, permanentRedirect } from 'next/navigation';
 import { Pagination } from '@/components/posts/pagination';
 import { PostGrid } from '@/components/posts/post-grid';
+import { SkyHero } from '@/components/site/sky-hero';
 import { getDb } from '@/lib/db/client';
 import { TagFilters } from '@/components/posts/tag-filters';
 import { getFeatured, listPublished, listTags } from '@/lib/posts/queries';
@@ -24,17 +25,31 @@ export default async function Paged({ params }: { params: Promise<{ n: string }>
   const featured = getFeatured(db);
   const { posts, pages, total } = listPublished(db, { page, perPage: Number(s.posts_per_page) || 10, excludeId: featured?.id });
   if (posts.length === 0) notFound();
+  const count = total + (featured ? 1 : 0);
   return (
-    <div className="page-wide">
-      <section className="intro">
-        <div>
-          <p className="eyebrow eyebrow--accent">Page {page} of {pages}</p>
-          <h1 className="intro__title intro__title--sm">Older <em>writing</em></h1>
-        </div>
-      </section>
-      <TagFilters tags={listTags(db)} total={total + (featured ? 1 : 0)} />
-      <PostGrid posts={posts} settings={s} headingLevel="h2" />
-      <Pagination page={page} pages={pages} />
-    </div>
+    <>
+      <SkyHero
+        compact
+        chip={`Page ${page} of ${pages}`}
+        title={
+          <>
+            Older <em>writing</em>
+          </>
+        }
+      />
+      <div className="page-wide list-body">
+        <TagFilters tags={listTags(db)} total={count} />
+        <p className="results-meta">
+          <span>
+            {count} {count === 1 ? 'post' : 'posts'}
+          </span>
+          <span>
+            Newest first · page {page} of {pages}
+          </span>
+        </p>
+        <PostGrid posts={posts} headingLevel="h2" />
+        <Pagination page={page} pages={pages} />
+      </div>
+    </>
   );
 }
