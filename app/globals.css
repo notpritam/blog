@@ -405,7 +405,7 @@
      ========================================================================= */
   /* The pixel-type label over a title: "12 POSTS". */
   .px-chip {
-    display: inline-flex; align-items: center; gap: 9px; min-height: 30px; padding: 5px 12px 4px; border-radius: 9px;
+    display: inline-flex; align-items: center; gap: 9px; height: 30px; padding: 0 12px; border-radius: 9px; white-space: nowrap;
     background: color-mix(in srgb, var(--card) 82%, transparent);
     box-shadow: 0 0 0 1px var(--line), 0 1px 0 var(--chip-lit) inset, 0 8px 18px -12px var(--card-shadow);
     color: var(--ink); font-family: var(--pixel); font-size: 16px; font-weight: 400; line-height: 1.15; letter-spacing: 0.01em; text-transform: uppercase;
@@ -533,7 +533,7 @@
   .sky-hero__copy { display: flex; flex-direction: column; align-items: flex-start; min-width: 0; }
   .sky-hero__before { margin-bottom: 18px; }
   .sky-hero .px-chip { margin-bottom: 22px; }
-  .sky-hero__title { max-width: 15ch; font-family: var(--font-display); font-size: clamp(2.7rem, 7vw, 5.4rem); font-weight: 650; letter-spacing: -0.055em; line-height: 0.98; color: var(--ink); text-wrap: balance; }
+  .sky-hero__title { max-width: 20ch; font-family: var(--font-display); font-size: clamp(2.7rem, 7vw, 5.4rem); font-weight: 650; letter-spacing: -0.055em; line-height: 0.98; color: var(--ink); text-wrap: balance; }
   .sky-hero--compact .sky-hero__title { max-width: 18ch; font-size: clamp(2.5rem, 5.6vw, 4.4rem); }
   .sky-hero__title em { font-style: normal; color: var(--mark); }
   .sky-hero__lead { max-width: 54ch; margin-top: 22px; color: var(--on-sky); font-size: clamp(1.02rem, 1.5vw, 1.2rem); line-height: 1.55; text-wrap: pretty; }
@@ -590,6 +590,7 @@
     -webkit-backdrop-filter: blur(16px) saturate(1.4); backdrop-filter: blur(16px) saturate(1.4);
   }
   .filters { display: flex; flex: 1; flex-wrap: wrap; align-items: center; gap: 6px; min-width: 0; }
+  @media (min-width: 981px) { .filters { flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; } }
   .filters .tb { --tb-h: 38px; padding: 0 13px; border-radius: 12px; font-size: 13.5px; }
   .filters__dot { flex: none; width: 8px; height: 8px; padding: 0; border-radius: 3px; background: currentColor; }
   .filters .tb--primary .filters__dot { color: inherit; opacity: 0.85; }

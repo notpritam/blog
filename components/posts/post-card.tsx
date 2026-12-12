@@ -26,6 +26,7 @@ export function PostCard({ post, headingLevel = 'h3', lead = false, priority = f
               height={lead ? 540 : 360}
               sizes={lead ? '(min-width: 981px) 770px, 100vw' : '(min-width: 981px) 370px, (min-width: 641px) 50vw, 100vw'}
               priority={priority}
+              fetchPriority={priority ? 'high' : undefined}
             />
             <span className="post-card__open">
               <ArrowUpRight size={18} />
